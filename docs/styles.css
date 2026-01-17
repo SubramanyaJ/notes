@@ -1,0 +1,61 @@
+/* styles.css */
+:root {
+	--bg: #000000;
+	--fg: #e6e2d6;
+	--border: #333333;
+	--row-alt: #111111;
+	--hover: #ff6700;
+	--links: #90caf9;
+}
+
+@font-face {
+	font-family: 'TX-02-Regular';
+	src: url('./assets/TX-02-Regular.woff2') format('woff2');
+	font-weight: 200;
+	font-style: normal;
+	font-display: swap;
+}
+
+body {
+	font-family: "TX-02-Regular", monospace;
+	background-color: var(--bg);
+	color: var(--fg);
+	margin: 0;
+	padding: 20px 20px;
+	font-size: 1.2rem;
+        text-align : center;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+	table {
+		width: 80vw;
+	}
+}
+
+th,
+td {
+	border: 1px solid var(--border);
+	padding: 1rem;
+	text-align: center;
+	vertical-align: middle;
+}
+
+tbody tr:nth-child(even) {
+	background-color: var(--row-alt);
+}
+
+a {
+	color: var(--links);
+	text-decoration: none;
+}
+
+a:hover {
+	color: var(--hover);
+}
+
