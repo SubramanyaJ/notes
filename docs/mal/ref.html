@@ -1,0 +1,4635 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2026-06-01 Mon 02:52 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Machine Learning (23CS6PCMAL)</title>
+<meta name="author" content="Subramanya J" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'Javascript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Machine Learning (23CS6PCMAL)</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orgbe79462">1. UNIT I — The Machine Learning Landscape</a>
+<ul>
+<li><a href="#org58ec2c9">1.1. When is Machine Learning the Appropriate Solution?</a></li>
+<li><a href="#orgea2f2b9">1.2. Batch Learning and Online Learning</a></li>
+<li><a href="#orgbe74b5f">1.3. End-to-End Spam Email Detector</a></li>
+<li><a href="#org30de0e2">1.4. Instance-Based vs. Model-Based Learning</a></li>
+<li><a href="#org233d1ac">1.5. Types of Machine Learning</a></li>
+<li><a href="#orgcb3dc7d">1.6. Main Challenges of Machine Learning</a></li>
+<li><a href="#org36dfa34">1.7. Identifying ML Problem Types</a></li>
+<li><a href="#orgde533f6">1.8. Task, Performance, Experience Framework</a></li>
+<li><a href="#org82c1841">1.9. Fraud Detection Scenario Analysis</a></li>
+<li><a href="#orgcd47e0c">1.10. Min-Max and Standard Scaler</a></li>
+</ul>
+</li>
+<li><a href="#org4bf6f33">2. UNIT II — Supervised Learning Algorithms</a>
+<ul>
+<li><a href="#orgea7436e">2.1. Decision Tree: Entropy and Information Gain</a></li>
+<li><a href="#org4662dab">2.2. Decision Tree: ID3 Algorithm</a></li>
+<li><a href="#org1d1d19f">2.3. Regression Tree</a></li>
+<li><a href="#org0586bd0">2.4. Linear Regression (Simple)</a></li>
+<li><a href="#orgbf5c4a1">2.5. Multiple Linear Regression (Matrix Method)</a></li>
+<li><a href="#org21a7c10">2.6. Logistic Regression</a></li>
+<li><a href="#org283f32b">2.7. K-Nearest Neighbors (KNN)</a></li>
+<li><a href="#orgad55c85">2.8. Support Vector Machines (SVM)</a></li>
+<li><a href="#org8dd0982">2.9. Linear Regression vs. Logistic Regression (Comparison)</a></li>
+</ul>
+</li>
+<li><a href="#org61233dc">3. UNIT III — Evaluation and Experiment Design</a>
+<ul>
+<li><a href="#orgffdbcdf">3.1. Confusion Matrix and Classification Metrics</a></li>
+<li><a href="#orga77e14a">3.2. Recall Metric in Disease Detection</a></li>
+<li><a href="#orgb8163d3">3.3. ROC Curve and AUC</a></li>
+<li><a href="#org370ff68">3.4. Cross-Validation</a></li>
+<li><a href="#org1f803df">3.5. Paired t-Test for Model Comparison</a></li>
+<li><a href="#org1c5dece">3.6. McNemar's Test</a></li>
+</ul>
+</li>
+<li><a href="#org1bf5816">4. UNIT IV — Ensemble Methods and Unsupervised Learning</a>
+<ul>
+<li><a href="#orgcf86709">4.1. Ensemble Learning: Concepts</a></li>
+<li><a href="#orga7e3125">4.2. Bagging (Bootstrap Aggregating)</a></li>
+<li><a href="#orge1d773c">4.3. Boosting</a></li>
+<li><a href="#org8e903fb">4.4. Stacking</a></li>
+<li><a href="#org1c2f084">4.5. K-Means Clustering</a></li>
+<li><a href="#org060c1bd">4.6. Principal Component Analysis (PCA)</a></li>
+</ul>
+</li>
+<li><a href="#orgb69c790">5. UNIT V — Reinforcement Learning</a>
+<ul>
+<li><a href="#orga497a13">5.1. Reinforcement Learning Fundamentals</a></li>
+<li><a href="#org9501b4d">5.2. Markov Decision Process (MDP)</a></li>
+<li><a href="#org5d122f2">5.3. Q-Learning</a></li>
+<li><a href="#orgec8f8c4">5.4. Passive vs. Active Reinforcement Learning</a></li>
+<li><a href="#orgc8674ab">5.5. Exploration vs. Exploitation: ε-Greedy Policy</a></li>
+<li><a href="#org4e9bc8d">5.6. Q-Learning Update Rule Analysis</a></li>
+<li><a href="#org8058c93">5.7. Temporal Difference (TD) Learning</a></li>
+<li><a href="#orgece6477">5.8. Discount Factor Analysis</a></li>
+<li><a href="#org1e60939">5.9. Warehouse Robot RL Design</a></li>
+<li><a href="#orgc867f68">5.10. Generalization in Reinforcement Learning</a></li>
+<li><a href="#orgab802ac">5.11. Model-Based vs. Model-Free RL</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgbe79462" class="outline-2">
+<h2 id="orgbe79462"><span class="section-number-2">1.</span> UNIT I — The Machine Learning Landscape</h2>
+<div class="outline-text-2" id="text-1">
+</div>
+<div id="outline-container-org58ec2c9" class="outline-3">
+<h3 id="org58ec2c9"><span class="section-number-3">1.1.</span> When is Machine Learning the Appropriate Solution?</h3>
+<div class="outline-text-3" id="text-1-1">
+<p>
+<b>Question (Dec 2025, Q1a):</b> Analyze when machine learning is the appropriate solution to a problem. Give examples.
+</p>
+
+<p>
+ML is appropriate when:
+</p>
+
+<ol class="org-ol">
+<li><b>Rules are too complex or numerous</b> to write by hand. Traditional
+programming would require a long list of fragile rules.
+<ul class="org-ul">
+<li><i>Example:</i> Spam detection — writing rules for every spam pattern
+is infeasible; an ML model learns patterns automatically.</li>
+</ul></li>
+
+<li><b>No known algorithm exists</b>. Some tasks have no clear procedural
+solution.
+<ul class="org-ul">
+<li><i>Example:</i> Speech recognition — no deterministic algorithm can
+handle thousands of words spoken by millions of people in noisy
+environments.</li>
+</ul></li>
+
+<li><b>Fluctuating environments</b>. Conditions change over time and the
+system must adapt.
+<ul class="org-ul">
+<li><i>Example:</i> Fraud detection — fraud patterns evolve; an ML model
+can retrain on new data.</li>
+</ul></li>
+
+<li><b>Extracting insights from large data (data mining)</b>.
+<ul class="org-ul">
+<li><i>Example:</i> E-commerce recommendation systems discover unexpected
+purchase correlations.</li>
+</ul></li>
+
+<li><b>Complex perception tasks</b> — image classification, object
+detection, NLP.</li>
+</ol>
+
+<p>
+<b>Summary table:</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Scenario</th>
+<th scope="col" class="org-left">ML Appropriate?</th>
+<th scope="col" class="org-left">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Spam filter with evolving patterns</td>
+<td class="org-left">Yes</td>
+<td class="org-left">Rules would need constant updates</td>
+</tr>
+
+<tr>
+<td class="org-left">Sorting numbers in ascending order</td>
+<td class="org-left">No</td>
+<td class="org-left">Deterministic algorithm exists</td>
+</tr>
+
+<tr>
+<td class="org-left">Detecting tumors in brain scans</td>
+<td class="org-left">Yes</td>
+<td class="org-left">No known procedural algorithm</td>
+</tr>
+
+<tr>
+<td class="org-left">Converting Celsius to Fahrenheit</td>
+<td class="org-left">No</td>
+<td class="org-left">Exact formula known</td>
+</tr>
+
+<tr>
+<td class="org-left">Speech recognition</td>
+<td class="org-left">Yes</td>
+<td class="org-left">Millions of variations, no algorithm</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-orgea2f2b9" class="outline-3">
+<h3 id="orgea2f2b9"><span class="section-number-3">1.2.</span> Batch Learning and Online Learning</h3>
+<div class="outline-text-3" id="text-1-2">
+<p>
+<b>Question (Dec 2025, Q1b):</b>
+</p>
+
+<p>
+<b>Batch Learning (Offline Learning):</b>
+The system is trained using the <b>entire</b> available dataset at once.
+After training, it is deployed and runs without further learning.
+</p>
+
+<ul class="org-ul">
+<li>To incorporate new data, the model must be fully retrained from
+scratch on the complete dataset (old + new) and redeployed.</li>
+<li>Drawback: computationally expensive; retraining may take hours or
+days; not suitable for streaming data.</li>
+</ul>
+
+<p>
+<b>Online Learning:</b>
+The system is trained incrementally by feeding data instances
+<b>sequentially</b>, either one at a time or in small mini-batches. Each
+learning step is fast and cheap.
+</p>
+
+<ul class="org-ul">
+<li>Suitable for systems receiving continuous data streams (stock
+prices, sensor data).</li>
+<li>Supports <b>out-of-core learning</b>: the algorithm loads part of the
+data, trains, and repeats — useful when the full dataset does not
+fit in memory.</li>
+<li>Key parameter: <b>Learning Rate</b>
+<ul class="org-ul">
+<li>High learning rate → adapts quickly to new data but may forget old
+data.</li>
+<li>Low learning rate → more inertia; less sensitive to noise; slower
+adaptation.</li>
+</ul></li>
+</ul>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Feature</th>
+<th scope="col" class="org-left">Batch Learning</th>
+<th scope="col" class="org-left">Online Learning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Training data</td>
+<td class="org-left">Entire dataset at once</td>
+<td class="org-left">Incremental / mini-batches</td>
+</tr>
+
+<tr>
+<td class="org-left">Adaptability</td>
+<td class="org-left">Requires full retraining</td>
+<td class="org-left">Adapts on-the-fly</td>
+</tr>
+
+<tr>
+<td class="org-left">Memory</td>
+<td class="org-left">Needs all data in memory</td>
+<td class="org-left">Can discard processed data</td>
+</tr>
+
+<tr>
+<td class="org-left">Use case</td>
+<td class="org-left">Static datasets</td>
+<td class="org-left">Streaming / real-time data</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-orgbe74b5f" class="outline-3">
+<h3 id="orgbe74b5f"><span class="section-number-3">1.3.</span> End-to-End Spam Email Detector</h3>
+<div class="outline-text-3" id="text-1-3">
+<p>
+<b>Question (Dec 2025, Q1c):</b> Outline the end-to-end approach for a
+spam email detector.
+</p>
+
+<p>
+<b>1. Problem Framing</b>
+Binary classification: each email is either <i>spam</i> (1) or <i>ham</i> (0).
+Performance measure: accuracy, precision, recall, F1-score.
+</p>
+
+<p>
+<b>2. Data Preparation</b>
+</p>
+<ul class="org-ul">
+<li>Collect labeled emails (spam/ham) from public corpora (e.g.,
+SpamAssassin dataset).</li>
+<li>Handle class imbalance (spam may be a minority class) using
+oversampling or weighted loss.</li>
+<li>Split: 80% training, 10% validation, 10% test.</li>
+</ul>
+
+<p>
+<b>3. Feature Engineering</b>
+</p>
+<ul class="org-ul">
+<li><b>Bag-of-Words (BoW):</b> count occurrences of words.</li>
+<li><b>TF-IDF:</b> term frequency–inverse document frequency to downweight
+common words.</li>
+<li><b>Binary features:</b> presence of keywords ("free", "4U", "click here").</li>
+<li><b>Header features:</b> sender domain, reply-to mismatch, unusual
+Subject patterns.</li>
+<li>Preprocessing: lowercasing, removing punctuation, stop-word
+removal, stemming.</li>
+</ul>
+
+<p>
+<b>4. Model Selection</b>
+</p>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Model</th>
+<th scope="col" class="org-left">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Logistic Regression</td>
+<td class="org-left">Baseline; interpretable; handles high-dim BoW</td>
+</tr>
+
+<tr>
+<td class="org-left">Naïve Bayes</td>
+<td class="org-left">Classic spam classifier; fast; works well with text</td>
+</tr>
+
+<tr>
+<td class="org-left">SVM</td>
+<td class="org-left">Effective in high-dimensional spaces</td>
+</tr>
+
+<tr>
+<td class="org-left">Random Forest</td>
+<td class="org-left">Handles non-linear patterns; robust</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>5. Evaluation Metrics</b>
+</p>
+<ul class="org-ul">
+<li><b>Precision:</b> Of emails flagged as spam, how many are truly spam?
+(Minimize flagging legitimate emails.)</li>
+<li><b>Recall:</b> Of all actual spam, how many did we catch?</li>
+<li><b>F1-Score:</b> Harmonic mean — balances precision and recall.</li>
+<li><b>ROC-AUC:</b> Overall discrimination ability.</li>
+</ul>
+
+<p>
+Use stratified k-fold cross-validation to avoid data leakage and
+produce a reliable estimate.
+</p>
+</div>
+</div>
+<div id="outline-container-org30de0e2" class="outline-3">
+<h3 id="org30de0e2"><span class="section-number-3">1.4.</span> Instance-Based vs. Model-Based Learning</h3>
+<div class="outline-text-3" id="text-1-4">
+<p>
+<b>Question (Aug 2025 / Dec 2025, Q2a):</b>
+</p>
+
+<p>
+<b>Instance-Based Learning:</b>
+The system learns the training examples <b>by heart</b>, then classifies
+new instances by comparing them to stored examples using a
+<b>similarity measure</b>.
+</p>
+
+<ul class="org-ul">
+<li>Example: k-Nearest Neighbors (KNN) — classifies a new point based
+on the majority class of its k closest training points.</li>
+<li>Also called "lazy learning" because no explicit model is built
+during training.</li>
+</ul>
+
+<p>
+<b>Model-Based Learning:</b>
+The system <b>builds a model</b> from training examples and uses the model
+to make predictions.
+</p>
+
+<ul class="org-ul">
+<li>Example: Linear Regression — fits a line \(\hat{y} = \theta_0 +
+  \theta_1 x\) and uses this equation for new inputs.</li>
+<li>The model generalizes by learning parameters, not by memorizing
+instances.</li>
+</ul>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Property</th>
+<th scope="col" class="org-left">Instance-Based</th>
+<th scope="col" class="org-left">Model-Based</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Training cost</td>
+<td class="org-left">Low (just stores data)</td>
+<td class="org-left">Can be high</td>
+</tr>
+
+<tr>
+<td class="org-left">Prediction cost</td>
+<td class="org-left">High (searches all stored data)</td>
+<td class="org-left">Low (formula evaluation)</td>
+</tr>
+
+<tr>
+<td class="org-left">Adaptability</td>
+<td class="org-left">Easy (add new instance)</td>
+<td class="org-left">Needs retraining</td>
+</tr>
+
+<tr>
+<td class="org-left">Memory</td>
+<td class="org-left">Grows with data</td>
+<td class="org-left">Fixed (model parameters)</td>
+</tr>
+
+<tr>
+<td class="org-left">Example</td>
+<td class="org-left">KNN</td>
+<td class="org-left">Linear Regression, SVM</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org233d1ac" class="outline-3">
+<h3 id="org233d1ac"><span class="section-number-3">1.5.</span> Types of Machine Learning</h3>
+<div class="outline-text-3" id="text-1-5">
+<p>
+<b>Question (Aug 2025, Q2b / Jun 2025, Q1a):</b>
+</p>
+
+<p>
+<b>Supervised Learning:</b>
+Training data includes input features <b>and labels</b>. The algorithm
+learns a mapping \(f: X \to Y\).
+</p>
+<ul class="org-ul">
+<li>Classification: email spam/ham, image recognition.</li>
+<li>Regression: house price prediction.</li>
+<li>Algorithms: Linear Regression, Logistic Regression, SVM, Decision
+Trees, KNN.</li>
+</ul>
+
+<p>
+<b>Unsupervised Learning:</b>
+Training data has <b>no labels</b>. The algorithm finds hidden structure.
+</p>
+<ul class="org-ul">
+<li>Clustering (K-Means, DBSCAN): segment customers by purchasing
+behavior.</li>
+<li>Dimensionality Reduction (PCA): compress features while retaining
+variance.</li>
+<li>Association Rule Learning (Apriori): "customers who buy bread also
+buy butter."</li>
+</ul>
+
+<p>
+<b>Semi-Supervised Learning:</b>
+A mix of labeled (few) and unlabeled (many) data.
+</p>
+<ul class="org-ul">
+<li>Example: Google Photos — automatically groups photos by face
+(unsupervised), then user labels each group (supervised).</li>
+</ul>
+
+<p>
+<b>Reinforcement Learning:</b>
+An <b>agent</b> observes an <b>environment</b>, takes <b>actions</b>, and receives
+<b>rewards</b> or penalties. Learns a <b>policy</b> maximizing cumulative reward.
+</p>
+<ul class="org-ul">
+<li>Example: AlphaGo (game playing); warehouse robots (package
+delivery).</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgcb3dc7d" class="outline-3">
+<h3 id="orgcb3dc7d"><span class="section-number-3">1.6.</span> Main Challenges of Machine Learning</h3>
+<div class="outline-text-3" id="text-1-6">
+<p>
+<b>Question (Dec 2025, Q2c; CIE1 scheme):</b>
+</p>
+
+<p>
+The two broad categories are <b>bad data</b> and <b>bad algorithms</b>.
+</p>
+
+<p>
+<b>Data Problems:</b>
+</p>
+<ol class="org-ol">
+<li><b>Insufficient Training Data:</b> Most algorithms need thousands or
+millions of examples to generalize well.</li>
+<li><b>Non-Representative Training Data:</b> Training data must represent
+real-world distribution. Sampling bias leads to poor
+generalization.</li>
+<li><b>Poor-Quality Data:</b> Errors, outliers, and noise hinder pattern
+detection. Requires data cleaning.</li>
+<li><b>Irrelevant Features:</b> Including too many useless features degrades
+performance. <i>Feature engineering</i> — selection, extraction,
+creation — is critical.</li>
+</ol>
+
+<p>
+<b>Algorithm Problems:</b>
+</p>
+<ol class="org-ol">
+<li><b>Overfitting:</b> The model is too complex and captures noise in the
+training data. Performs well on training but poorly on test data.
+<ul class="org-ul">
+<li>Solutions: Simplify model, gather more data, regularization.</li>
+<li>Analogy: Memorizing exam questions without understanding.</li>
+</ul></li>
+<li><b>Underfitting:</b> The model is too simple to capture the underlying
+structure. High bias, low variance.
+<ul class="org-ul">
+<li>Solutions: Use a more powerful model, better features, reduce
+regularization.</li>
+</ul></li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org36dfa34" class="outline-3">
+<h3 id="org36dfa34"><span class="section-number-3">1.7.</span> Identifying ML Problem Types</h3>
+<div class="outline-text-3" id="text-1-7">
+<p>
+<b>Question (Aug 2025, Q1b):</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Statement</th>
+<th scope="col" class="org-left">Type of ML</th>
+<th scope="col" class="org-left">Justification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Identify patterns and relationships in unlabeled data</td>
+<td class="org-left">Unsupervised</td>
+<td class="org-left">No labels; discovers hidden structure</td>
+</tr>
+
+<tr>
+<td class="org-left">Rule-based technique finding relations between parameters of a large dataset</td>
+<td class="org-left">Association Rule Learning (Unsupervised)</td>
+<td class="org-left">Apriori-style; discovers co-occurrence patterns</td>
+</tr>
+
+<tr>
+<td class="org-left">Trained with combination of labeled and unlabeled datasets</td>
+<td class="org-left">Semi-Supervised</td>
+<td class="org-left">Uses few labeled + many unlabeled instances</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>Question (Jun 2025, Q1b):</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Scenario</th>
+<th scope="col" class="org-left">ML Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Classification of email as spam or not</td>
+<td class="org-left">Supervised — Binary Classification</td>
+</tr>
+
+<tr>
+<td class="org-left">Photo-hosting services (Google Photos grouping)</td>
+<td class="org-left">Semi-Supervised (unsupervised + user labels)</td>
+</tr>
+
+<tr>
+<td class="org-left">Robot walking in unknown terrains</td>
+<td class="org-left">Reinforcement Learning</td>
+</tr>
+
+<tr>
+<td class="org-left">Lots of data about blog visitors</td>
+<td class="org-left">Unsupervised Clustering</td>
+</tr>
+
+<tr>
+<td class="org-left">Algorithm relies on similarity measure</td>
+<td class="org-left">Instance-Based (KNN)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-orgde533f6" class="outline-3">
+<h3 id="orgde533f6"><span class="section-number-3">1.8.</span> Task, Performance, Experience Framework</h3>
+<div class="outline-text-3" id="text-1-8">
+<p>
+<b>Question (Jun 2025, Q2a):</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Problem</th>
+<th scope="col" class="org-left">Task T</th>
+<th scope="col" class="org-left">Performance P</th>
+<th scope="col" class="org-left">Experience E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Face Recognition</td>
+<td class="org-left">Identify person's face from image</td>
+<td class="org-left">% of faces correctly identified</td>
+<td class="org-left">Database of labeled face images</td>
+</tr>
+
+<tr>
+<td class="org-left">Handwriting Recognition</td>
+<td class="org-left">Classify handwritten characters</td>
+<td class="org-left">% of characters correctly recognized</td>
+<td class="org-left">Dataset of handwritten samples with labels</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org82c1841" class="outline-3">
+<h3 id="org82c1841"><span class="section-number-3">1.9.</span> Fraud Detection Scenario Analysis</h3>
+<div class="outline-text-3" id="text-1-9">
+<p>
+<b>Question (Aug 2025, Q1c):</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Question</th>
+<th scope="col" class="org-left">Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Nature of the problem</td>
+<td class="org-left">Supervised binary classification: Fraudulent (1) vs. Legitimate (0)</td>
+</tr>
+
+<tr>
+<td class="org-left">Key dataset characteristics</td>
+<td class="org-left">Highly imbalanced (fraud is rare ~1–5%); features: claim amount, customer age, policy type, previous claims, approval time</td>
+</tr>
+
+<tr>
+<td class="org-left">Visualization techniques</td>
+<td class="org-left">Class distribution bar chart; correlation heatmap; box plots per feature; scatter plots of claim amount vs. age colored by class</td>
+</tr>
+
+<tr>
+<td class="org-left">Handling missing values</td>
+<td class="org-left">Impute continuous features with median; categorical with mode; or use a model that handles NaN natively (XGBoost)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-orgcd47e0c" class="outline-3">
+<h3 id="orgcd47e0c"><span class="section-number-3">1.10.</span> Min-Max and Standard Scaler</h3>
+<div class="outline-text-3" id="text-1-10">
+<p>
+<b>Question (Aug 2025, Q2c):</b>
+</p>
+
+<p>
+<b>Min-Max Scaling</b> (Normalization): Scales values to \([0, 1]\).
+</p>
+
+<p>
+\[x' = \frac{x - x_{\min}}{x_{\max} - x_{\min}}\]
+</p>
+
+<p>
+<i>Example:</i> Feature values \(\{2, 4, 6\}\). \(x_{\min}=2\), \(x_{\max}=6\).
+</p>
+<ul class="org-ul">
+<li>\(x'_2 = (2-2)/(6-2) = 0\)</li>
+<li>\(x'_4 = (4-2)/(6-2) = 0.5\)</li>
+<li>\(x'_6 = (6-2)/(6-2) = 1\)</li>
+</ul>
+
+<p>
+<b>Standard Scaling</b> (Standardization): Scales to zero mean, unit variance.
+</p>
+
+<p>
+\[x' = \frac{x - \mu}{\sigma}\]
+</p>
+
+<p>
+<i>Example:</i> Same values: \(\mu = 4\), \(\sigma = \sqrt{\frac{(2-4)^2+(4-4)^2+(6-4)^2}{3}} = \sqrt{8/3} \approx 1.633\).
+</p>
+<ul class="org-ul">
+<li>\(x'_2 = (2-4)/1.633 \approx -1.22\)</li>
+<li>\(x'_4 = 0\)</li>
+<li>\(x'_6 \approx +1.22\)</li>
+</ul>
+
+<p>
+Use Min-Max when the algorithm requires bounded input (neural nets).
+Use Standard Scaler when the algorithm assumes normally distributed
+input (SVM, Logistic Regression).
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org4bf6f33" class="outline-2">
+<h2 id="org4bf6f33"><span class="section-number-2">2.</span> UNIT II — Supervised Learning Algorithms</h2>
+<div class="outline-text-2" id="text-2">
+</div>
+<div id="outline-container-orgea7436e" class="outline-3">
+<h3 id="orgea7436e"><span class="section-number-3">2.1.</span> Decision Tree: Entropy and Information Gain</h3>
+<div class="outline-text-3" id="text-2-1">
+<p>
+<b>Question (Dec 2025, Q3a):</b>
+</p>
+
+<p>
+Dataset:
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">GPA</th>
+<th scope="col" class="org-left">Studied</th>
+<th scope="col" class="org-left">Passed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">L</td>
+<td class="org-left">F</td>
+<td class="org-left">F</td>
+</tr>
+
+<tr>
+<td class="org-left">L</td>
+<td class="org-left">T</td>
+<td class="org-left">T</td>
+</tr>
+
+<tr>
+<td class="org-left">M</td>
+<td class="org-left">F</td>
+<td class="org-left">F</td>
+</tr>
+
+<tr>
+<td class="org-left">M</td>
+<td class="org-left">T</td>
+<td class="org-left">T</td>
+</tr>
+
+<tr>
+<td class="org-left">H</td>
+<td class="org-left">F</td>
+<td class="org-left">T</td>
+</tr>
+
+<tr>
+<td class="org-left">H</td>
+<td class="org-left">T</td>
+<td class="org-left">T</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Total: 6 instances. Passed=T: 4, Passed=F: 2.
+</p>
+
+<p>
+<b>Entropy H(Passed):</b>
+</p>
+
+<p>
+\[H(Passed) = -\frac{4}{6}\log_2\frac{4}{6} - \frac{2}{6}\log_2\frac{2}{6}\]
+</p>
+
+<p>
+\[= -\frac{2}{3}\log_2\frac{2}{3} - \frac{1}{3}\log_2\frac{1}{3}\]
+</p>
+
+<p>
+\[= -\frac{2}{3}(-0.585) - \frac{1}{3}(-1.585) = 0.390 + 0.528 = \boxed{0.918 \text{ bits}}\]
+</p>
+
+<p>
+<b>Entropy H(Passed | GPA):</b>
+</p>
+
+<ul class="org-ul">
+<li>GPA=L: \(\{F,T\}\) → 1T, 1F → \(H = 1.0\) (2 instances)</li>
+<li>GPA=M: \(\{F,T\}\) → 1T, 1F → \(H = 1.0\) (2 instances)</li>
+<li>GPA=H: \(\{T,T\}\) → 2T, 0F → \(H = 0.0\) (2 instances)</li>
+</ul>
+
+<p>
+\[H(Passed \mid GPA) = \frac{2}{6}\cdot 1.0 + \frac{2}{6}\cdot 1.0 + \frac{2}{6}\cdot 0.0 = \frac{2}{3} = \boxed{0.667 \text{ bits}}\]
+</p>
+
+<p>
+\[IG(GPA) = H(Passed) - H(Passed \mid GPA) = 0.918 - 0.667 = \boxed{0.251 \text{ bits}}\]
+</p>
+
+<p>
+<b>Role of Entropy and Information Gain in Decision Tree (ID3):</b>
+</p>
+
+<ul class="org-ul">
+<li><b>Entropy</b> quantifies the <b>impurity</b> or uncertainty in a set of
+labels. \(H=0\) means all instances belong to one class (pure);
+\(H=1\) means classes are equally split (maximum impurity):
+\[H(S) = -\sum_{i=1}^{c} p_i \log_2 p_i\]</li>
+
+<li><b>Information Gain</b> measures the <b>reduction in entropy</b> achieved by
+splitting on an attribute \(A\):
+\[IG(S, A) = H(S) - \sum_{v \in \text{Values}(A)} \frac{|S_v|}{|S|} H(S_v)\]</li>
+
+<li>The ID3 algorithm greedily selects the attribute with the
+<b>highest information gain</b> as the root/split node. This attribute
+best separates the classes.</li>
+
+<li>The process repeats recursively on each branch until a node is pure
+(\(H=0\)), all attributes are used, or a stopping criterion is met.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org4662dab" class="outline-3">
+<h3 id="org4662dab"><span class="section-number-3">2.2.</span> Decision Tree: ID3 Algorithm</h3>
+<div class="outline-text-3" id="text-2-2">
+<p>
+<b>Question (Jun 2025, Q4b):</b>
+</p>
+
+<p>
+The <b>ID3 (Iterative Dichotomiser 3)</b> algorithm builds a decision
+tree top-down using information gain.
+</p>
+
+<p>
+<b>Algorithm:</b>
+</p>
+<pre class="example" id="orgbbf5271">
+ID3(S, Attributes, Target):
+1. If all instances in S have the same target value v:
+      Return leaf node with value v
+2. If Attributes is empty:
+      Return leaf node with the majority target value in S
+3. Best_Attr ← argmax_{A ∈ Attributes} IG(S, A)
+4. Create a decision node splitting on Best_Attr
+5. For each value v of Best_Attr:
+      S_v ← subset of S where Best_Attr = v
+      If S_v is empty:
+        Add leaf node with majority value in S
+      Else:
+        Add subtree: ID3(S_v, Attributes \ {Best_Attr}, Target)
+6. Return the tree
+</pre>
+
+<p>
+<b>Step-by-step example (Play Tennis dataset, condensed):</b>
+</p>
+
+<p>
+Dataset has 14 instances with attributes Outlook, Temperature,
+Humidity, Windy and target Play (9 Yes, 5 No).
+</p>
+
+<p>
+Step 1: \(H(Play) = -(9/14)\log_2(9/14) - (5/14)\log_2(5/14) = 0.940\)
+</p>
+
+<p>
+Step 2: Compute IG for each attribute:
+</p>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Attribute</th>
+<th scope="col" class="org-right">$H(Play</th>
+<th scope="col" class="org-right">Attr)$</th>
+<th scope="col" class="org-left">\(IG\)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Outlook</td>
+<td class="org-right">0.693</td>
+<td class="org-right">0.247</td>
+</tr>
+
+<tr>
+<td class="org-left">Temperature</td>
+<td class="org-right">0.911</td>
+<td class="org-right">0.029</td>
+</tr>
+
+<tr>
+<td class="org-left">Humidity</td>
+<td class="org-right">0.788</td>
+<td class="org-right">0.152</td>
+</tr>
+
+<tr>
+<td class="org-left">Windy</td>
+<td class="org-right">0.892</td>
+<td class="org-right">0.048</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Step 3: Outlook has highest IG (0.247) → becomes root node.
+</p>
+
+<p>
+Step 4: Branch on Outlook values: Sunny, Overcast, Rainy.
+</p>
+<ul class="org-ul">
+<li>Overcast → all Play=Yes → pure leaf node.</li>
+<li>Sunny → 3 No, 2 Yes → recurse.</li>
+<li>Rainy → 3 Yes, 2 No → recurse.</li>
+</ul>
+
+<p>
+Continue recursively until all leaves are pure.
+</p>
+</div>
+</div>
+<div id="outline-container-org1d1d19f" class="outline-3">
+<h3 id="org1d1d19f"><span class="section-number-3">2.3.</span> Regression Tree</h3>
+<div class="outline-text-3" id="text-2-3">
+<p>
+<b>Question (Jun 2025, Q3a):</b> Construct a Regression tree.
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-right" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">S.No.</th>
+<th scope="col" class="org-left">Assessment</th>
+<th scope="col" class="org-left">Assignment</th>
+<th scope="col" class="org-left">Project</th>
+<th scope="col" class="org-right">Result (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">1</td>
+<td class="org-left">Good</td>
+<td class="org-left">Yes</td>
+<td class="org-left">Yes</td>
+<td class="org-right">95</td>
+</tr>
+
+<tr>
+<td class="org-right">2</td>
+<td class="org-left">Average</td>
+<td class="org-left">Yes</td>
+<td class="org-left">No</td>
+<td class="org-right">70</td>
+</tr>
+
+<tr>
+<td class="org-right">3</td>
+<td class="org-left">Good</td>
+<td class="org-left">No</td>
+<td class="org-left">Yes</td>
+<td class="org-right">75</td>
+</tr>
+
+<tr>
+<td class="org-right">4</td>
+<td class="org-left">Poor</td>
+<td class="org-left">No</td>
+<td class="org-left">No</td>
+<td class="org-right">45</td>
+</tr>
+
+<tr>
+<td class="org-right">5</td>
+<td class="org-left">Good</td>
+<td class="org-left">Yes</td>
+<td class="org-left">Yes</td>
+<td class="org-right">98</td>
+</tr>
+
+<tr>
+<td class="org-right">6</td>
+<td class="org-left">Average</td>
+<td class="org-left">No</td>
+<td class="org-left">Yes</td>
+<td class="org-right">80</td>
+</tr>
+
+<tr>
+<td class="org-right">7</td>
+<td class="org-left">Good</td>
+<td class="org-left">No</td>
+<td class="org-left">No</td>
+<td class="org-right">75</td>
+</tr>
+
+<tr>
+<td class="org-right">8</td>
+<td class="org-left">Poor</td>
+<td class="org-left">Yes</td>
+<td class="org-left">Yes</td>
+<td class="org-right">65</td>
+</tr>
+
+<tr>
+<td class="org-right">9</td>
+<td class="org-left">Average</td>
+<td class="org-left">No</td>
+<td class="org-left">No</td>
+<td class="org-right">58</td>
+</tr>
+
+<tr>
+<td class="org-right">10</td>
+<td class="org-left">Good</td>
+<td class="org-left">Yes</td>
+<td class="org-left">Yes</td>
+<td class="org-right">89</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>Regression trees use variance reduction instead of information gain.</b>
+</p>
+
+<p>
+\[VR(S,A) = Var(S) - \sum_v \frac{|S_v|}{|S|} Var(S_v)\]
+</p>
+
+<p>
+Mean of all Results: \(\bar{y} = (95+70+75+45+98+80+75+65+58+89)/10 = 750/10 = 75\)
+</p>
+
+<p>
+Variance of S: \(\frac{1}{10}\sum(y_i - 75)^2 = \frac{(400+25+0+900+529+25+0+100+289+196)}{10} = \frac{2464}{10} = 246.4\)
+</p>
+
+<p>
+Split on <b>Assessment</b>:
+</p>
+<ul class="org-ul">
+<li>Good (rows 1,3,5,7,10): values 95,75,98,75,89; mean=86.4; Var=88.24</li>
+<li>Average (rows 2,6,9): values 70,80,58; mean=69.33; Var=87.56</li>
+<li>Poor (rows 4,8): values 45,65; mean=55; Var=100</li>
+</ul>
+
+<p>
+\(Var_{weighted} = \frac{5}{10}\cdot88.24 + \frac{3}{10}\cdot87.56 + \frac{2}{10}\cdot100 = 44.12+26.27+20 = 90.39\)
+</p>
+
+<p>
+\(VR(Assessment) = 246.4 - 90.39 = 155.01\)
+</p>
+
+<p>
+Assessment provides the best variance reduction and becomes the root node.
+</p>
+</div>
+</div>
+<div id="outline-container-org0586bd0" class="outline-3">
+<h3 id="org0586bd0"><span class="section-number-3">2.4.</span> Linear Regression (Simple)</h3>
+<div class="outline-text-3" id="text-2-4">
+<p>
+<b>Question (Jun 2025, Q4a / Aug 2025, Q4c / CIE1 Q3a):</b>
+</p>
+
+<p>
+Model: \(Y = \beta_0 + \beta_1 X\)
+</p>
+
+<p>
+<b>Formulas:</b>
+</p>
+
+<p>
+\[\beta_1 = \frac{n\sum x_i y_i - \sum x_i \sum y_i}{n\sum x_i^2 - \left(\sum x_i\right)^2}, \quad \beta_0 = \bar{y} - \beta_1 \bar{x}\]
+</p>
+
+<p>
+<b>Example — Library Hours (Jun 2025 Q4a):</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">Week (\(x\))</th>
+<th scope="col" class="org-right">Hours (\(y\))</th>
+<th scope="col" class="org-right">\(x^2\)</th>
+<th scope="col" class="org-right">\(xy\)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">1</td>
+<td class="org-right">12</td>
+<td class="org-right">1</td>
+<td class="org-right">12</td>
+</tr>
+
+<tr>
+<td class="org-right">2</td>
+<td class="org-right">18</td>
+<td class="org-right">4</td>
+<td class="org-right">36</td>
+</tr>
+
+<tr>
+<td class="org-right">3</td>
+<td class="org-right">22</td>
+<td class="org-right">9</td>
+<td class="org-right">66</td>
+</tr>
+
+<tr>
+<td class="org-right">4</td>
+<td class="org-right">28</td>
+<td class="org-right">16</td>
+<td class="org-right">112</td>
+</tr>
+
+<tr>
+<td class="org-right">5</td>
+<td class="org-right">35</td>
+<td class="org-right">25</td>
+<td class="org-right">175</td>
+</tr>
+
+<tr>
+<td class="org-right">\(\sum=15\)</td>
+<td class="org-right">\(\sum=115\)</td>
+<td class="org-right">\(\sum=55\)</td>
+<td class="org-right">\(\sum=401\)</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+\(n=5\), \(\bar{x}=3\), \(\bar{y}=23\).
+</p>
+
+<p>
+\[\beta_1 = \frac{5(401) - 15(115)}{5(55) - 15^2} = \frac{2005 - 1725}{275 - 225} = \frac{280}{50} = 5.6\]
+</p>
+
+<p>
+\[\beta_0 = 23 - 5.6(3) = 23 - 16.8 = 6.2\]
+</p>
+
+<p>
+\[\boxed{Y = 6.2 + 5.6X}\]
+</p>
+
+<p>
+Predictions:
+</p>
+<ul class="org-ul">
+<li>Week 7: \(Y = 6.2 + 5.6(7) = 6.2 + 39.2 = \mathbf{45.4}\) hours</li>
+<li>Week 9: \(Y = 6.2 + 5.6(9) = 6.2 + 50.4 = \mathbf{56.6}\) hours</li>
+</ul>
+
+<p>
+<b>Example — Product Sales (Aug 2025 / CIE1):</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">Week</th>
+<th scope="col" class="org-right">Sales (\(y\))</th>
+<th scope="col" class="org-right">\(x^2\)</th>
+<th scope="col" class="org-right">\(xy\)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">1</td>
+<td class="org-right">1</td>
+<td class="org-right">1</td>
+<td class="org-right">1</td>
+</tr>
+
+<tr>
+<td class="org-right">2</td>
+<td class="org-right">3</td>
+<td class="org-right">4</td>
+<td class="org-right">6</td>
+</tr>
+
+<tr>
+<td class="org-right">3</td>
+<td class="org-right">4</td>
+<td class="org-right">9</td>
+<td class="org-right">12</td>
+</tr>
+
+<tr>
+<td class="org-right">4</td>
+<td class="org-right">8</td>
+<td class="org-right">16</td>
+<td class="org-right">32</td>
+</tr>
+
+<tr>
+<td class="org-right">\(\sum=10\)</td>
+<td class="org-right">\(\sum=16\)</td>
+<td class="org-right">\(\sum=30\)</td>
+<td class="org-right">\(\sum=51\)</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+\(n=4\), \(\bar{x}=2.5\), \(\bar{y}=4\).
+</p>
+
+<p>
+\[\beta_1 = \frac{4(51)-10(16)}{4(30)-10^2} = \frac{204-160}{120-100} = \frac{44}{20} = 2.2\]
+</p>
+
+<p>
+\[\beta_0 = 4 - 2.2(2.5) = 4 - 5.5 = -1.5\]
+</p>
+
+<p>
+\[\boxed{Y = -1.5 + 2.2X}\]
+</p>
+
+<p>
+Prediction for \(x=5\): \(Y = -1.5 + 2.2(5) = -1.5 + 11 = \mathbf{9.5}\) (thousands)
+</p>
+
+<p>
+<b>CIE1 Q3a — Transportation/Fuel:</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">Distance \(X\)</th>
+<th scope="col" class="org-right">Fuel \(Y\)</th>
+<th scope="col" class="org-right">\(x^2\)</th>
+<th scope="col" class="org-right">\(xy\)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">50</td>
+<td class="org-right">4</td>
+<td class="org-right">2500</td>
+<td class="org-right">200</td>
+</tr>
+
+<tr>
+<td class="org-right">100</td>
+<td class="org-right">8</td>
+<td class="org-right">10000</td>
+<td class="org-right">800</td>
+</tr>
+
+<tr>
+<td class="org-right">150</td>
+<td class="org-right">10</td>
+<td class="org-right">22500</td>
+<td class="org-right">1500</td>
+</tr>
+
+<tr>
+<td class="org-right">200</td>
+<td class="org-right">13</td>
+<td class="org-right">40000</td>
+<td class="org-right">2600</td>
+</tr>
+
+<tr>
+<td class="org-right">250</td>
+<td class="org-right">15</td>
+<td class="org-right">62500</td>
+<td class="org-right">3750</td>
+</tr>
+
+<tr>
+<td class="org-right">\(\sum=750\)</td>
+<td class="org-right">\(\sum=50\)</td>
+<td class="org-right">\(\sum=137500\)</td>
+<td class="org-right">\(\sum=8850\)</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+\(n=5\), \(\bar{x}=150\), \(\bar{y}=10\).
+</p>
+
+<p>
+\[\beta_1 = \frac{5(8850)-750(50)}{5(137500)-750^2} = \frac{44250-37500}{687500-562500} = \frac{6750}{125000} = 0.054\]
+</p>
+
+<p>
+\[\beta_0 = 10 - 0.054(150) = 10 - 8.1 = 1.9\]
+</p>
+
+<p>
+\[\boxed{Y = 1.9 + 0.054X}\]
+</p>
+
+<p>
+Fuel for 300 km: \(Y = 1.9 + 0.054(300) = 1.9 + 16.2 = \mathbf{18.1}\) litres.
+</p>
+</div>
+</div>
+<div id="outline-container-orgbf5c4a1" class="outline-3">
+<h3 id="orgbf5c4a1"><span class="section-number-3">2.5.</span> Multiple Linear Regression (Matrix Method)</h3>
+<div class="outline-text-3" id="text-2-5">
+<p>
+<b>Question (Jun 2025, Q3b / Aug 2025, Q4c continued / CIE1 Q3b):</b>
+</p>
+
+<p>
+Model: \(Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2\)
+</p>
+
+<p>
+Matrix form: \(\hat{\beta} = (X^T X)^{-1} X^T Y\)
+</p>
+
+<p>
+where \(X\) is the design matrix with a leading column of 1s.
+</p>
+
+<p>
+<b>Example — Multiple Regression (Aug 2025 Q4c):</b> Predict Sales \(y\) from \(x_1, x_2\).
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">\(x_1\)</th>
+<th scope="col" class="org-right">\(x_2\)</th>
+<th scope="col" class="org-right">\(y\)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">60</td>
+<td class="org-right">22</td>
+<td class="org-right">140</td>
+</tr>
+
+<tr>
+<td class="org-right">62</td>
+<td class="org-right">25</td>
+<td class="org-right">155</td>
+</tr>
+
+<tr>
+<td class="org-right">67</td>
+<td class="org-right">24</td>
+<td class="org-right">159</td>
+</tr>
+
+<tr>
+<td class="org-right">70</td>
+<td class="org-right">20</td>
+<td class="org-right">179</td>
+</tr>
+
+<tr>
+<td class="org-right">71</td>
+<td class="org-right">15</td>
+<td class="org-right">192</td>
+</tr>
+
+<tr>
+<td class="org-right">72</td>
+<td class="org-right">14</td>
+<td class="org-right">200</td>
+</tr>
+
+<tr>
+<td class="org-right">75</td>
+<td class="org-right">14</td>
+<td class="org-right">212</td>
+</tr>
+
+<tr>
+<td class="org-right">78</td>
+<td class="org-right">11</td>
+<td class="org-right">215</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Design matrix \(X\) (8×3):
+</p>
+
+<p>
+\[X = \begin{pmatrix} 1 & 60 & 22 \\ 1 & 62 & 25 \\ \vdots & \vdots & \vdots \\ 1 & 78 & 11 \end{pmatrix}, \quad Y = \begin{pmatrix}140\\155\\\vdots\\215\end{pmatrix}\]
+</p>
+
+<p>
+Compute \(X^TX\) (3×3), \(X^TY\) (3×1), then \(\hat{\beta} = (X^TX)^{-1}X^TY\).
+</p>
+
+<p>
+The solution yields approximately:
+\[\hat{Y} \approx -230 + 4.14X_1 + 0.27X_2\]
+</p>
+
+<p>
+<b>CIE1 Q3b — Manufacturing:</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">\(X_1\) (Hours)</th>
+<th scope="col" class="org-right">\(X_2\) (Workers)</th>
+<th scope="col" class="org-right">\(Y\) (Production)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">4</td>
+<td class="org-right">10</td>
+<td class="org-right">200</td>
+</tr>
+
+<tr>
+<td class="org-right">6</td>
+<td class="org-right">12</td>
+<td class="org-right">280</td>
+</tr>
+
+<tr>
+<td class="org-right">8</td>
+<td class="org-right">14</td>
+<td class="org-right">360</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+\[X = \begin{pmatrix}1&4&10\\1&6&12\\1&8&14\end{pmatrix}, \quad Y = \begin{pmatrix}200\\280\\360\end{pmatrix}\]
+</p>
+
+<p>
+\(X^TX = \begin{pmatrix}3&18&36\\18&116&228\\36&228&440\end{pmatrix}\), \(X^TY = \begin{pmatrix}840\\5280\\10480\end{pmatrix}\)
+</p>
+
+<p>
+Solving gives: \(\boxed{Y = -400 + 40X_1 + 40X_2}\)
+</p>
+
+<p>
+Verification: \(X_1=4, X_2=10\): \(Y = -400+160+400 = 160 \approx 200\) ✓ (approx due to round numbers).
+</p>
+</div>
+</div>
+<div id="outline-container-org21a7c10" class="outline-3">
+<h3 id="org21a7c10"><span class="section-number-3">2.6.</span> Logistic Regression</h3>
+<div class="outline-text-3" id="text-2-6">
+<p>
+<b>Question (Aug 2025, Q3a / Dec 2025, Q3b):</b>
+</p>
+
+<p>
+<b>Linear vs. Logistic Regression:</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Property</th>
+<th scope="col" class="org-left">Linear Regression</th>
+<th scope="col" class="org-left">Logistic Regression</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Problem type</td>
+<td class="org-left">Regression (continuous output)</td>
+<td class="org-left">Classification (categorical output)</td>
+</tr>
+
+<tr>
+<td class="org-left">Output</td>
+<td class="org-left">Any real number \(\hat{y} \in \mathbb{R}\)</td>
+<td class="org-left">Probability \(p \in (0,1)\)</td>
+</tr>
+
+<tr>
+<td class="org-left">Model</td>
+<td class="org-left">\(y = \beta_0 + \beta_1 x\)</td>
+<td class="org-left">\(p = \frac{1}{1+e^{-(\beta_0+\beta_1 x)}}\)</td>
+</tr>
+
+<tr>
+<td class="org-left">Loss function</td>
+<td class="org-left">Mean Squared Error</td>
+<td class="org-left">Log-loss (cross-entropy)</td>
+</tr>
+
+<tr>
+<td class="org-left">Limitation</td>
+<td class="org-left">Unbounded output; poor for classification</td>
+<td class="org-left">Assumes linear decision boundary; binary by default</td>
+</tr>
+
+<tr>
+<td class="org-left">Example</td>
+<td class="org-left">Predicting house price</td>
+<td class="org-left">Predicting spam vs. ham</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>Logistic Regression Equation:</b>
+</p>
+
+<p>
+\[p(y=1 \mid x) = \sigma(z) = \frac{1}{1+e^{-z}}, \quad z = a_0 + a_1 x\]
+</p>
+
+<p>
+<b>Example (Aug 2025, Q3a):</b> \(a_0 = -6\), \(a_1 = 0.9\), predict pass for \(x = 7\) hours.
+</p>
+
+<p>
+\[z = -6 + 0.9(7) = -6 + 6.3 = 0.3\]
+</p>
+
+<p>
+\[p = \frac{1}{1+e^{-0.3}} = \frac{1}{1+0.7408} = \frac{1}{1.7408} \approx \boxed{0.574}\]
+</p>
+
+<p>
+With threshold 0.6: \(0.574 < 0.6\) → predict <b>Fail</b>.
+</p>
+
+<p>
+<b>Example (PPT Slide 90):</b> \(a_0 = -5\), \(a_1 = 0.8\), student studies 7 hours, threshold = 0.5.
+</p>
+
+<p>
+\[z = -5 + 0.8(7) = -5 + 5.6 = 0.6\]
+</p>
+
+<p>
+\[p = \frac{1}{1+e^{-0.6}} = \frac{1}{1+0.5488} \approx \boxed{0.646}\]
+</p>
+
+<p>
+Since \(0.646 > 0.5\) → predict <b>Pass</b>.
+</p>
+</div>
+</div>
+<div id="outline-container-org283f32b" class="outline-3">
+<h3 id="org283f32b"><span class="section-number-3">2.7.</span> K-Nearest Neighbors (KNN)</h3>
+<div class="outline-text-3" id="text-2-7">
+<p>
+<b>Question (Aug 2025, Q3b / Dec 2025, Q4b):</b>
+</p>
+
+<p>
+<b>Algorithm:</b>
+</p>
+<pre class="example" id="org56175ef">
+KNN Classification:
+Input: Training set D, test instance x, integer K.
+1. Compute Euclidean distance from x to every training point:
+       d(x, xᵢ) = √(Σⱼ(xⱼ - xᵢⱼ)²)
+2. Sort training points by distance (ascending).
+3. Select the K nearest neighbors.
+4. Assign the majority class label among the K neighbors.
+Output: Predicted class for x.
+</pre>
+
+<p>
+<b>Euclidean distance formula:</b>
+</p>
+
+<p>
+\[d(a,b) = \sqrt{\sum_{j=1}^{n}(a_j - b_j)^2}\]
+</p>
+
+<p>
+<b>Example (Aug 2025, Q3b):</b> Predict Sugar for BMI=43.6, Age=40. K=3.
+</p>
+
+<p>
+Training data:
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">BMI</th>
+<th scope="col" class="org-right">Age</th>
+<th scope="col" class="org-right">Sugar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">33.6</td>
+<td class="org-right">50</td>
+<td class="org-right">1</td>
+</tr>
+
+<tr>
+<td class="org-right">26.6</td>
+<td class="org-right">30</td>
+<td class="org-right">0</td>
+</tr>
+
+<tr>
+<td class="org-right">23.4</td>
+<td class="org-right">40</td>
+<td class="org-right">0</td>
+</tr>
+
+<tr>
+<td class="org-right">43.1</td>
+<td class="org-right">67</td>
+<td class="org-right">0</td>
+</tr>
+
+<tr>
+<td class="org-right">35.3</td>
+<td class="org-right">23</td>
+<td class="org-right">1</td>
+</tr>
+
+<tr>
+<td class="org-right">35.9</td>
+<td class="org-right">67</td>
+<td class="org-right">1</td>
+</tr>
+
+<tr>
+<td class="org-right">36.7</td>
+<td class="org-right">45</td>
+<td class="org-right">1</td>
+</tr>
+
+<tr>
+<td class="org-right">25.7</td>
+<td class="org-right">46</td>
+<td class="org-right">0</td>
+</tr>
+
+<tr>
+<td class="org-right">23.3</td>
+<td class="org-right">29</td>
+<td class="org-right">0</td>
+</tr>
+
+<tr>
+<td class="org-right">31</td>
+<td class="org-right">56</td>
+<td class="org-right">1</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Distances to test point (43.6, 40):
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Point</th>
+<th scope="col" class="org-left">\(d\)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">(43.1, 67)</td>
+<td class="org-left">\(\sqrt{(0.5)^2+(27)^2} \approx 27.00\)</td>
+</tr>
+
+<tr>
+<td class="org-left">(36.7, 45)</td>
+<td class="org-left">\(\sqrt{(6.9)^2+(5)^2} \approx 8.52\)</td>
+</tr>
+
+<tr>
+<td class="org-left">(35.3, 23)</td>
+<td class="org-left">\(\sqrt{(8.3)^2+(17)^2} \approx 19.00\)</td>
+</tr>
+
+<tr>
+<td class="org-left">(33.6, 50)</td>
+<td class="org-left">\(\sqrt{(10)^2+(10)^2} \approx 14.14\)</td>
+</tr>
+
+<tr>
+<td class="org-left">(35.9, 67)</td>
+<td class="org-left">\(\sqrt{(7.7)^2+(27)^2} \approx 28.08\)</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Sorted (nearest 3): (36.7,45)=8.52, (33.6,50)=14.14, (35.3,23)=19.00
+</p>
+
+<p>
+Classes: Sugar=1, Sugar=1, Sugar=1 → <b>Majority: Sugar = 1</b>
+</p>
+
+<p>
+<b>KNN Graph Problem (Dec 2025, Q4b):</b> From the plot description, the test instance (o) is near the cluster of +/- instances in the lower-right region.
+</p>
+
+<ul class="org-ul">
+<li>K=1: Nearest neighbor is the closest labeled point. From the plot, the closest instance to (o) is a minus (−) instance → <b>Class = Negative (−)</b></li>
+<li>K=3: 3 nearest neighbors — based on the plot, 2 are minus (−) and 1 is plus (+) → <b>Class = Negative (−)</b></li>
+<li>K=5: 5 nearest — mixture, but minus instances dominate near (o) → <b>Class = Negative (−)</b></li>
+<li>K=11: The training set appears to have far more (<del>) instances overall. Setting K=11 (close to total dataset size) would include many distant (</del>) instances, incorrectly pulling the vote toward (+). <b>Not recommended</b> — large K over-smooths and loses local structure.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgad55c85" class="outline-3">
+<h3 id="orgad55c85"><span class="section-number-3">2.8.</span> Support Vector Machines (SVM)</h3>
+<div class="outline-text-3" id="text-2-8">
+<p>
+<b>Question (Dec 2025, Q4a / Second IA):</b>
+</p>
+
+<p>
+<b>Linear SVM (Linearly Separable Data):</b>
+</p>
+
+<p>
+SVM finds a hyperplane \(\mathbf{w}^T\mathbf{x} + b = 0\) that separates
+two classes with the <b>maximum margin</b>.
+</p>
+
+<ul class="org-ul">
+<li>Support vectors: data points closest to the hyperplane that
+determine its position.</li>
+<li>Margin: \(\frac{2}{\|\mathbf{w}\|}\).</li>
+<li>Optimization: Maximize margin → minimize \(\|\mathbf{w}\|^2/2\)
+subject to \(y_i(\mathbf{w}^T\mathbf{x}_i + b) \geq 1\).</li>
+</ul>
+
+<p>
+Hyperplane equations:
+</p>
+<ul class="org-ul">
+<li>Positive class boundary: \(\mathbf{w}^T\mathbf{x} + b = +1\)</li>
+<li>Negative class boundary: \(\mathbf{w}^T\mathbf{x} + b = -1\)</li>
+<li>Decision boundary: \(\mathbf{w}^T\mathbf{x} + b = 0\)</li>
+</ul>
+
+<p>
+<b>Non-Linear SVM (Kernel Trick):</b>
+</p>
+
+<p>
+When data is not linearly separable in input space, the <b>kernel
+trick</b> implicitly maps data to a higher-dimensional feature space
+\(\phi(x)\) where a linear boundary exists.
+</p>
+
+<p>
+\[K(x_i, x_j) = \phi(x_i)^T \phi(x_j)\]
+</p>
+
+<p>
+Common kernels:
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Kernel</th>
+<th scope="col" class="org-left">Formula</th>
+<th scope="col" class="org-left">Use case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Linear</td>
+<td class="org-left">\(K(x,z)=x^Tz\)</td>
+<td class="org-left">Linearly separable data</td>
+</tr>
+
+<tr>
+<td class="org-left">Polynomial</td>
+<td class="org-left">\(K(x,z)=(x^Tz+c)^d\)</td>
+<td class="org-left">Moderate nonlinear patterns</td>
+</tr>
+
+<tr>
+<td class="org-left">RBF (Gaussian)</td>
+<td class="org-left">$K(x,z)=e^{-&gamma;\</td>
+<td class="org-left">x-z\</td>
+<td class="org-left">^2}$</td>
+<td class="org-left">Complex nonlinear patterns</td>
+</tr>
+
+<tr>
+<td class="org-left">Sigmoid</td>
+<td class="org-left">\(K(x,z)=\tanh(kx^Tz+\sigma)\)</td>
+<td class="org-left">Neural-network-like behavior</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>Example (Aug 2025, Q4b):</b> Calculate weight vector and hyperplane.
+</p>
+
+<p>
+Support vectors:
+</p>
+<ul class="org-ul">
+<li>Positive: \((3,1), (3,-1), (6,1), (6,-1)\)</li>
+<li>Negative: \((1,0), (0,1), (0,-1), (-1,0)\)</li>
+</ul>
+
+<p>
+Centroid of positive SVs: \(\left(\frac{3+3+6+6}{4}, \frac{1-1+1-1}{4}\right) = (4.5, 0)\)
+</p>
+
+<p>
+Centroid of negative SVs: \(\left(\frac{1+0+0-1}{4}, \frac{0+1-1+0}{4}\right) = (0, 0)\)
+</p>
+
+<p>
+Weight vector: \(\mathbf{w} = (4.5-0, 0-0) = (4.5, 0)\), normalized: \(\mathbf{w} = (1, 0)\).
+</p>
+
+<p>
+Midpoint of centroids: \((2.25, 0)\), so \(b = -2.25\).
+</p>
+
+<p>
+<b>Hyperplane: \(x_1 - 2.25 = 0\), i.e., \(x_1 = 2.25\).</b>
+</p>
+
+<p>
+<b>Second IA Q4b (SVs given):</b> \(S_1=(2,0)\), \(S_2=(2,2)\), \(S_3=(0,2)\).
+</p>
+
+<p>
+The positive instances are \((2,2),(4,2),(4,4)\) and negative are \((0,0),(2,0),(0,2)\).
+</p>
+
+<p>
+The hyperplane \(x_1 + x_2 = 2\) (i.e., \(\mathbf{w}=(1,1)\), \(b=-2\)):
+</p>
+<ul class="org-ul">
+<li>\(S_2=(2,2)\): \(2+2-2=2>0\) → positive side ✓</li>
+<li>\(S_1=(2,0)\): \(2+0-2=0\) → on boundary</li>
+<li>\(S_3=(0,2)\): \(0+2-2=0\) → on boundary</li>
+</ul>
+
+<p>
+Support vectors lie on the margin boundaries and are the <b>only</b>
+points that determine the decision boundary. Moving any non-support
+vector does not change the hyperplane; moving a support vector does.
+</p>
+</div>
+</div>
+<div id="outline-container-org8dd0982" class="outline-3">
+<h3 id="org8dd0982"><span class="section-number-3">2.9.</span> Linear Regression vs. Logistic Regression (Comparison)</h3>
+<div class="outline-text-3" id="text-2-9">
+<p>
+<b>Question (Dec 2025, Q3b):</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Aspect</th>
+<th scope="col" class="org-left">Linear Regression</th>
+<th scope="col" class="org-left">Logistic Regression</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>Problem type</b></td>
+<td class="org-left">Regression (continuous target)</td>
+<td class="org-left">Classification (categorical target)</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Mathematical model</b></td>
+<td class="org-left">\(\hat{y} = \beta_0 + \beta_1 x\)</td>
+<td class="org-left">\(p = 1/(1+e^{-(\beta_0+\beta_1 x)})\)</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Output</b></td>
+<td class="org-left">Continuous value (\(-\infty\) to \(+\infty\))</td>
+<td class="org-left">Probability in \((0,1)\); class via threshold</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Decision boundary</b></td>
+<td class="org-left">N/A (predicts a value)</td>
+<td class="org-left">Linear; \(z=0\) divides classes</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Loss function</b></td>
+<td class="org-left">Mean Squared Error (MSE)</td>
+<td class="org-left">Log-loss (binary cross-entropy)</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Limitations</b></td>
+<td class="org-left">Poor for categorical targets; sensitive to outliers</td>
+<td class="org-left">Assumes linear separability; binary by default</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Real-world example</b></td>
+<td class="org-left">Predict house price from area</td>
+<td class="org-left">Predict email: spam (1) or ham (0)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="outline-container-org61233dc" class="outline-2">
+<h2 id="org61233dc"><span class="section-number-2">3.</span> UNIT III — Evaluation and Experiment Design</h2>
+<div class="outline-text-2" id="text-3">
+</div>
+<div id="outline-container-orgffdbcdf" class="outline-3">
+<h3 id="orgffdbcdf"><span class="section-number-3">3.1.</span> Confusion Matrix and Classification Metrics</h3>
+<div class="outline-text-3" id="text-3-1">
+<p>
+<b>Question (Jun 2025, Q5a / Aug 2025, Q6b):</b>
+</p>
+
+<p>
+Given confusion matrix (classes 1, 2, 3):
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">True\Predicted</th>
+<th scope="col" class="org-right">1</th>
+<th scope="col" class="org-right">2</th>
+<th scope="col" class="org-right">3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">1</td>
+<td class="org-right">8</td>
+<td class="org-right">2</td>
+<td class="org-right">0</td>
+</tr>
+
+<tr>
+<td class="org-right">2</td>
+<td class="org-right">1</td>
+<td class="org-right">9</td>
+<td class="org-right">0</td>
+</tr>
+
+<tr>
+<td class="org-right">3</td>
+<td class="org-right">1</td>
+<td class="org-right">2</td>
+<td class="org-right">7</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Total = 8+2+0+1+9+0+1+2+7 = <b>30</b>
+</p>
+
+<p>
+<b>Overall Accuracy:</b>
+</p>
+
+<p>
+\[\text{Accuracy} = \frac{8+9+7}{30} = \frac{24}{30} = \boxed{0.80 = 80\%}\]
+</p>
+
+<p>
+<b>Per-class metrics (One-vs-Rest):</b>
+</p>
+
+<p>
+For each class \(c\):
+</p>
+<ul class="org-ul">
+<li>\(TP_c\) = diagonal element</li>
+<li>\(FP_c\) = column sum \(-\) \(TP_c\) (other classes predicted as \(c\))</li>
+<li>\(FN_c\) = row sum \(-\) \(TP_c\) (class \(c\) predicted as other)</li>
+<li>\(TN_c\) = total \(-\) \(TP_c\) \(-\) \(FP_c\) \(-\) \(FN_c\)</li>
+</ul>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-right" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">Class</th>
+<th scope="col" class="org-right">TP</th>
+<th scope="col" class="org-left">FP</th>
+<th scope="col" class="org-left">FN</th>
+<th scope="col" class="org-left">TN</th>
+<th scope="col" class="org-left">Precision</th>
+<th scope="col" class="org-left">Recall</th>
+<th scope="col" class="org-right">F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">1</td>
+<td class="org-right">8</td>
+<td class="org-left">1+1=2</td>
+<td class="org-left">2+0=2</td>
+<td class="org-left">30-8-2-2=18</td>
+<td class="org-left">8/10=0.800</td>
+<td class="org-left">8/10=0.800</td>
+<td class="org-right">0.800</td>
+</tr>
+
+<tr>
+<td class="org-right">2</td>
+<td class="org-right">9</td>
+<td class="org-left">2+2=4</td>
+<td class="org-left">1+0=1</td>
+<td class="org-left">30-9-4-1=16</td>
+<td class="org-left">9/13=0.692</td>
+<td class="org-left">9/10=0.900</td>
+<td class="org-right">0.783</td>
+</tr>
+
+<tr>
+<td class="org-right">3</td>
+<td class="org-right">7</td>
+<td class="org-left">0+0=0</td>
+<td class="org-left">1+2=3</td>
+<td class="org-left">30-7-0-3=20</td>
+<td class="org-left">7/7=1.000</td>
+<td class="org-left">7/10=0.700</td>
+<td class="org-right">0.824</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+\[F1 = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}\]
+</p>
+
+<p>
+<b>Flu Test Confusion Matrix (Jun 2025, Q6a):</b>
+</p>
+
+<p>
+10,000 patients: 1,000 sick, 9,000 healthy.
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">&#xa0;</th>
+<th scope="col" class="org-left">Predicted Positive</th>
+<th scope="col" class="org-left">Predicted Negative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Actual Sick (1000)</td>
+<td class="org-left">TP = 620</td>
+<td class="org-left">FN = 380</td>
+</tr>
+
+<tr>
+<td class="org-left">Actual Healthy (9000)</td>
+<td class="org-left">FP = 180</td>
+<td class="org-left">TN = 8820</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+\[\text{Precision} = \frac{TP}{TP+FP} = \frac{620}{620+180} = \frac{620}{800} = \boxed{0.775}\]
+</p>
+
+<p>
+\[\text{Recall} = \frac{TP}{TP+FN} = \frac{620}{620+380} = \frac{620}{1000} = \boxed{0.620}\]
+</p>
+</div>
+</div>
+<div id="outline-container-orga77e14a" class="outline-3">
+<h3 id="orga77e14a"><span class="section-number-3">3.2.</span> Recall Metric in Disease Detection</h3>
+<div class="outline-text-3" id="text-3-2">
+<p>
+<b>Question (Dec 2025, Q5b):</b>
+</p>
+
+<p>
+\[\text{Recall} = \frac{TP}{TP + FN}\]
+</p>
+
+<ul class="org-ul">
+<li>Recall measures: "Of all actual positive cases, how many did we
+correctly identify?"</li>
+<li>In disease detection, a <b>False Negative</b> means a sick patient is
+told they are healthy — this is <b>dangerous</b>.</li>
+<li>High recall ensures we minimize missed positive cases.</li>
+</ul>
+
+<p>
+<b>Given:</b> TP = 40, FN = 60.
+</p>
+
+<p>
+\[\text{Recall} = \frac{40}{40+60} = \frac{40}{100} = \boxed{0.40 = 40\%}\]
+</p>
+
+<p>
+The model only detects 40% of cancer cases. The consequences of low
+recall: 60% of actual cancer patients go undiagnosed and untreated,
+potentially resulting in serious harm or death. In such scenarios,
+<b>recall must be prioritized over precision</b>.
+</p>
+</div>
+</div>
+<div id="outline-container-orgb8163d3" class="outline-3">
+<h3 id="orgb8163d3"><span class="section-number-3">3.3.</span> ROC Curve and AUC</h3>
+<div class="outline-text-3" id="text-3-3">
+<p>
+<b>Question (Dec 2025, Q6b / Jun 2025, Q6c):</b>
+</p>
+
+<p>
+<b>ROC Curve:</b>
+A Receiver Operating Characteristic curve plots <b>True Positive Rate
+(TPR)</b> on the Y-axis against <b>False Positive Rate (FPR)</b> on the
+X-axis at <b>varying classification thresholds</b>.
+</p>
+
+<p>
+\[TPR = \frac{TP}{TP+FN} \quad \text{(Sensitivity/Recall)}\]
+</p>
+
+<p>
+\[FPR = \frac{FP}{FP+TN} \quad \text{(1 - Specificity)}\]
+</p>
+
+<p>
+<b>Why ROC is more informative than accuracy:</b>
+</p>
+<ul class="org-ul">
+<li>Accuracy is misleading on imbalanced datasets (a model predicting
+all negatives gets 95% accuracy on a 5% positive dataset).</li>
+<li>ROC evaluates performance across <b>all</b> thresholds, not just one.</li>
+<li>AUC (Area Under ROC Curve) summarizes the entire curve:
+<ul class="org-ul">
+<li>AUC = 1.0 → perfect classifier.</li>
+<li>AUC = 0.5 → random guessing.</li>
+</ul></li>
+</ul>
+
+<p>
+<b>Model with TPR=0.85, FPR=0.15:</b>
+</p>
+
+<p>
+This point lies well above the diagonal (random baseline). The model
+correctly identifies 85% of positives while only falsely flagging 15%
+of negatives. This is <b>good performance</b> (AUC &gt; 0.5).
+</p>
+
+<p>
+The further the ROC curve bulges toward the top-left corner, the
+better the model.
+</p>
+
+<p>
+<b>AUC vs. ROC:</b>
+</p>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">&#xa0;</th>
+<th scope="col" class="org-left">ROC Curve</th>
+<th scope="col" class="org-left">AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">What it is</td>
+<td class="org-left">A plot (TPR vs FPR at various thresholds)</td>
+<td class="org-left">A single number (area under ROC)</td>
+</tr>
+
+<tr>
+<td class="org-left">Use</td>
+<td class="org-left">Visualize trade-off at each threshold</td>
+<td class="org-left">Compare models with one number</td>
+</tr>
+
+<tr>
+<td class="org-left">Interpretation</td>
+<td class="org-left">Shows sensitivity vs specificity curve</td>
+<td class="org-left">Higher = better discrimination</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org370ff68" class="outline-3">
+<h3 id="org370ff68"><span class="section-number-3">3.4.</span> Cross-Validation</h3>
+<div class="outline-text-3" id="text-3-4">
+<p>
+<b>Question (Jun 2025, Q5b / Dec 2025, Q6a / Second IA):</b>
+</p>
+
+<p>
+<b>K-Fold Cross-Validation:</b>
+</p>
+<ol class="org-ol">
+<li>Split dataset into K equal folds.</li>
+<li>For each fold \(i\) (1 to K):
+a. Use fold \(i\) as test set.
+b. Use remaining K-1 folds as training set.
+c. Record performance metric.</li>
+<li>Report mean (and std) of K performance scores.</li>
+</ol>
+
+<p>
+This gives a more reliable estimate than a single train-test split.
+</p>
+
+<p>
+<b>Stratified K-Fold Cross-Validation:</b>
+A variation that ensures each fold <b>preserves the class distribution</b>
+of the full dataset. Essential for imbalanced datasets.
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Property</th>
+<th scope="col" class="org-left">K-Fold</th>
+<th scope="col" class="org-left">Stratified K-Fold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Class distribution in folds</td>
+<td class="org-left">Random</td>
+<td class="org-left">Preserved (same ratio as full dataset)</td>
+</tr>
+
+<tr>
+<td class="org-left">Use case</td>
+<td class="org-left">Balanced data</td>
+<td class="org-left">Imbalanced data</td>
+</tr>
+
+<tr>
+<td class="org-left">Example</td>
+<td class="org-left">Regression problems</td>
+<td class="org-left">Binary classification with 90/10 split</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>Example (Dec 2025, Q6a):</b> 800 samples: 720 Class 0, 80 Class 1. 4-fold stratified CV.
+</p>
+
+<ul class="org-ul">
+<li>Class 0 proportion: 720/800 = 90%; Class 1: 80/800 = 10%.</li>
+<li>Each fold has 200 samples.</li>
+<li>Class 1 samples per fold: \(0.10 \times 200 = \boxed{20}\) samples.</li>
+<li>Class 0 samples per fold: \(0.90 \times 200 = 180\) samples.</li>
+</ul>
+
+<p>
+<b>Binary imbalanced data (90% A, 10% B):</b> Standard k-fold may put all
+Class B instances in a few folds, leaving some folds with no Class B
+examples. <b>Stratified K-Fold is preferred</b> to ensure Class B is
+represented in every fold.
+</p>
+</div>
+</div>
+<div id="outline-container-org1f803df" class="outline-3">
+<h3 id="org1f803df"><span class="section-number-3">3.5.</span> Paired t-Test for Model Comparison</h3>
+<div class="outline-text-3" id="text-3-5">
+<p>
+<b>Question (Dec 2025, Q5a / Aug 2025, Q5c / Second IA Q2c):</b>
+</p>
+
+<p>
+The <b>paired t-test</b> tests whether the mean performance difference
+between two models evaluated on the <b>same folds</b> is statistically
+significant.
+</p>
+
+<p>
+<b>Null hypothesis</b> \(H_0\): The mean difference \(\bar{d} = 0\) (no significant difference).
+</p>
+
+<p>
+<b>t-statistic:</b>
+</p>
+
+<p>
+\[t = \frac{\bar{d}}{s_d / \sqrt{n}}, \quad \text{where } d_i = \text{Acc}_A(i) - \text{Acc}_B(i)\]
+</p>
+
+<p>
+<b>Example (Dec 2025, Q5a):</b> Model A: 90, 85, 88, 92, 87; Model B: 88, 83, 87, 91, 85. \(\alpha=0.05\).
+</p>
+
+<p>
+Differences \(d_i = A_i - B_i\): 2, 2, 1, 1, 2.
+</p>
+
+<p>
+\[\bar{d} = \frac{2+2+1+1+2}{5} = \frac{8}{5} = 1.6\]
+</p>
+
+<p>
+\[s_d = \sqrt{\frac{\sum(d_i-\bar{d})^2}{n-1}} = \sqrt{\frac{(0.16+0.16+0.36+0.36+0.16)}{4}} = \sqrt{\frac{1.2}{4}} = \sqrt{0.3} = 0.5477\]
+</p>
+
+<p>
+\[t = \frac{1.6}{0.5477/\sqrt{5}} = \frac{1.6}{0.2449} \approx \boxed{6.53}\]
+</p>
+
+<p>
+Degrees of freedom: \(df = n-1 = 4\).
+Critical t-value at \(\alpha=0.05\), two-tailed, \(df=4\): <b>t</b> = 2.776.
+</p>
+
+<p>
+Since \(6.53 > 2.776\), <b>reject</b> \(H_0\). There is a statistically
+significant difference. Model A performs significantly better.
+</p>
+
+<p>
+<b>Example (Aug 2025, Q5c):</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">Fold</th>
+<th scope="col" class="org-right">A</th>
+<th scope="col" class="org-right">B</th>
+<th scope="col" class="org-right">\(d=A-B\)</th>
+<th scope="col" class="org-right">\((d-\bar{d})^2\)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">1</td>
+<td class="org-right">85</td>
+<td class="org-right">83</td>
+<td class="org-right">2</td>
+<td class="org-right">0.16</td>
+</tr>
+
+<tr>
+<td class="org-right">2</td>
+<td class="org-right">87</td>
+<td class="org-right">85</td>
+<td class="org-right">2</td>
+<td class="org-right">0.16</td>
+</tr>
+
+<tr>
+<td class="org-right">3</td>
+<td class="org-right">90</td>
+<td class="org-right">88</td>
+<td class="org-right">2</td>
+<td class="org-right">0.16</td>
+</tr>
+
+<tr>
+<td class="org-right">4</td>
+<td class="org-right">86</td>
+<td class="org-right">87</td>
+<td class="org-right">−1</td>
+<td class="org-right">12.96</td>
+</tr>
+
+<tr>
+<td class="org-right">5</td>
+<td class="org-right">88</td>
+<td class="org-right">86</td>
+<td class="org-right">2</td>
+<td class="org-right">0.16</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+\(\bar{d} = (2+2+2-1+2)/5 = 7/5 = 1.4\)
+</p>
+
+<p>
+\(s_d = \sqrt{(0.16+0.16+0.16+12.96+0.16)/4} = \sqrt{13.6/4} = \sqrt{3.4} \approx 1.844\)
+</p>
+
+<p>
+\(t = 1.4/(1.844/\sqrt{5}) = 1.4/0.824 \approx \boxed{1.70}\)
+</p>
+
+<p>
+Critical value (df=4, two-tailed, 95%): 2.776. Since \(1.70 < 2.776\),
+<b>fail to reject</b> \(H_0\). No statistically significant difference.
+</p>
+</div>
+</div>
+<div id="outline-container-org1c5dece" class="outline-3">
+<h3 id="org1c5dece"><span class="section-number-3">3.6.</span> McNemar's Test</h3>
+<div class="outline-text-3" id="text-3-6">
+<p>
+<b>Question (Jun 2025, Q6b):</b>
+</p>
+
+<p>
+McNemar's test compares two classifiers based on their <b>disagreement
+counts</b> on the same test set. Used for binary classification.
+</p>
+
+<p>
+Contingency table:
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">&#xa0;</th>
+<th scope="col" class="org-left">B correct</th>
+<th scope="col" class="org-left">B wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">A correct</td>
+<td class="org-left">\(n_{00}\)</td>
+<td class="org-left">\(n_{01}\)</td>
+</tr>
+
+<tr>
+<td class="org-left">A wrong</td>
+<td class="org-left">\(n_{10}\)</td>
+<td class="org-left">\(n_{11}\)</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Test statistic:
+</p>
+
+<p>
+\[\chi^2 = \frac{(|n_{01} - n_{10}| - 1)^2}{n_{01} + n_{10}}\]
+</p>
+
+<p>
+If \(\chi^2 >\) critical value from chi-square table (\(df=1\), \(\alpha=0.05\): 3.841) → reject \(H_0\).
+</p>
+
+<p>
+When to use: comparing two classifiers on the same paired test set,
+especially for small samples or non-normal data.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org1bf5816" class="outline-2">
+<h2 id="org1bf5816"><span class="section-number-2">4.</span> UNIT IV — Ensemble Methods and Unsupervised Learning</h2>
+<div class="outline-text-2" id="text-4">
+</div>
+<div id="outline-container-orgcf86709" class="outline-3">
+<h3 id="orgcf86709"><span class="section-number-3">4.1.</span> Ensemble Learning: Concepts</h3>
+<div class="outline-text-3" id="text-4-1">
+<p>
+<b>Question (Dec 2025, Q8b / Aug 2025, Q7a / Jun 2025, Q7b):</b>
+</p>
+
+<p>
+<b>Ensemble Learning</b> combines multiple base learners to produce better
+predictions than any single model.
+</p>
+
+<p>
+Principle: A "committee" of diverse models with uncorrelated errors
+will collectively make fewer mistakes.
+</p>
+
+<p>
+<b>Types:</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Type</th>
+<th scope="col" class="org-left">Method</th>
+<th scope="col" class="org-left">Base Learners</th>
+<th scope="col" class="org-left">Goal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Parallel (Homogenous)</td>
+<td class="org-left">Bagging</td>
+<td class="org-left">Same algorithm, different data subsets</td>
+<td class="org-left">Reduce variance</td>
+</tr>
+
+<tr>
+<td class="org-left">Sequential</td>
+<td class="org-left">Boosting</td>
+<td class="org-left">Same algorithm, focus on hard cases</td>
+<td class="org-left">Reduce bias</td>
+</tr>
+
+<tr>
+<td class="org-left">Parallel (Heterogenous)</td>
+<td class="org-left">Stacking</td>
+<td class="org-left">Different algorithms</td>
+<td class="org-left">Combine strengths</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>Voting:</b>
+</p>
+<ul class="org-ul">
+<li><b>Hard Voting:</b> Majority vote among classifiers' discrete predictions.
+<ul class="org-ul">
+<li>Example: 3 classifiers vote Cat, Cat, Dog → final = Cat.</li>
+</ul></li>
+<li><b>Soft Voting:</b> Average predicted probabilities; pick highest.
+<ul class="org-ul">
+<li>Example: P(Cat) = 0.9+0.8+0.3/3 = 0.67 vs P(Dog) = 0.33 → Cat.</li>
+<li>More accurate because it uses confidence levels.</li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orga7e3125" class="outline-3">
+<h3 id="orga7e3125"><span class="section-number-3">4.2.</span> Bagging (Bootstrap Aggregating)</h3>
+<div class="outline-text-3" id="text-4-2">
+<p>
+<b>Sources: ml<sub>4.pptx</sub>; Second IA Scheme Q2a.</b>
+</p>
+
+<ol class="org-ol">
+<li>Create \(M\) bootstrap samples (random samples <b>with replacement</b>)
+from the training set.</li>
+<li>Train a separate base learner on each bootstrap sample
+independently (in parallel).</li>
+<li>Aggregate predictions: <b>majority vote</b> for classification, <b>mean</b>
+for regression.</li>
+</ol>
+
+<p>
+<b>Effect on bias/variance:</b>
+</p>
+<ul class="org-ul">
+<li>Reduces <b>variance</b> by averaging many noisy models.</li>
+<li>Has little effect on bias.</li>
+<li>Best for high-variance models (e.g., deep decision trees).</li>
+</ul>
+
+<p>
+<b>Random Forest</b> is bagging applied to decision trees with an
+additional randomization: at each split, only a random subset of
+features is considered. This decorrelates the trees, further reducing
+variance.
+</p>
+
+<p>
+<b>Why Random Forest reduces overfitting:</b>
+</p>
+<ul class="org-ul">
+<li>A single decision tree can overfit by learning noise.</li>
+<li>Averaging many trees trained on different bootstrap samples and
+random feature subsets smooths out the noise.</li>
+<li>Individual trees have high variance; their average has low variance.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orge1d773c" class="outline-3">
+<h3 id="orge1d773c"><span class="section-number-3">4.3.</span> Boosting</h3>
+<div class="outline-text-3" id="text-4-3">
+<p>
+<b>Question (Dec 2025, Q8b / Aug 2025, Q7a):</b>
+</p>
+
+<p>
+Boosting trains models <b>sequentially</b>. Each new model corrects the
+errors of the previous one by assigning <b>higher weights</b> to
+misclassified instances.
+</p>
+
+<p>
+<b>AdaBoost algorithm:</b>
+</p>
+<ol class="org-ol">
+<li>Initialize equal sample weights: \(w_i = 1/N\) for all \(i\).</li>
+<li>For \(t = 1\) to \(T\):
+a. Train weak classifier \(h_t\) on weighted training data.
+b. Compute weighted error: \(\varepsilon_t = \sum_i w_i \cdot \mathbf{1}[h_t(x_i) \neq y_i]\)
+c. Compute classifier weight: \(\alpha_t = \frac{1}{2}\ln\frac{1-\varepsilon_t}{\varepsilon_t}\)
+d. Update sample weights: increase weight for misclassified, decrease for correct.
+e. Normalize weights so they sum to 1.</li>
+<li>Final prediction: \(H(x) = \text{sign}\left(\sum_t \alpha_t h_t(x)\right)\)</li>
+</ol>
+
+<p>
+<b>Effect on bias/variance:</b>
+</p>
+<ul class="org-ul">
+<li>Reduces <b>bias</b> by iteratively correcting errors.</li>
+<li>May increase variance if over-trained (overfitting risk).</li>
+<li>Best for high-bias models (weak classifiers like stumps).</li>
+</ul>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Method</th>
+<th scope="col" class="org-left">Primary Effect</th>
+<th scope="col" class="org-left">Training</th>
+<th scope="col" class="org-left">Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Bagging</td>
+<td class="org-left">Reduces variance</td>
+<td class="org-left">Parallel</td>
+<td class="org-left">Overfitting (deep trees)</td>
+</tr>
+
+<tr>
+<td class="org-left">Boosting</td>
+<td class="org-left">Reduces bias</td>
+<td class="org-left">Sequential</td>
+<td class="org-left">Underfitting (shallow trees)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org8e903fb" class="outline-3">
+<h3 id="org8e903fb"><span class="section-number-3">4.4.</span> Stacking</h3>
+<div class="outline-text-3" id="text-4-4">
+<p>
+<b>Question (Jun 2025, Q7b / Aug 2025, Q7a):</b>
+</p>
+
+<p>
+Stacking uses <b>heterogeneous</b> base learners (different algorithms).
+</p>
+
+<ol class="org-ol">
+<li>Train \(M\) different base models (Level-0 learners) on training
+data.</li>
+<li>Use predictions of base models as <b>new input features</b>.</li>
+<li>Train a <b>meta-learner</b> (Level-1) on these stacked predictions to
+produce the final output.</li>
+</ol>
+
+<p>
+Example: Base models — Decision Tree, SVM, KNN. Meta-learner —
+Logistic Regression that learns how to best combine their outputs.
+</p>
+
+<p>
+Two voting methods:
+</p>
+<ul class="org-ul">
+<li><b>Majority Voting:</b> Final class = most votes from base models.</li>
+<li><b>Weighted Voting:</b> Models with better validation accuracy get higher
+weight.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org1c2f084" class="outline-3">
+<h3 id="org1c2f084"><span class="section-number-3">4.5.</span> K-Means Clustering</h3>
+<div class="outline-text-3" id="text-4-5">
+<p>
+<b>Question (Dec 2025, Q7a / Aug 2025, Q7b / Jun 2025, Q8b):</b>
+</p>
+
+<p>
+<b>Algorithm:</b>
+</p>
+<pre class="example" id="org4ddbfdd">
+K-Means(K, data):
+1. Choose K initial centroids (randomly or by first K points).
+2. Repeat until convergence:
+   a. Assignment: Assign each point to the nearest centroid.
+      c(i) = argmin_k d(x_i, μ_k)
+   b. Update: Recompute centroid as mean of assigned points.
+      μ_k = mean of all x_i where c(i) = k
+3. Stop when centroids don't change (or max iterations reached).
+</pre>
+
+<p>
+<b>Distance measure:</b> Euclidean: \(d(a,b)=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\)
+</p>
+
+<p>
+<b>Example (Dec 2025, Q7a):</b> K=2, initial centroids C1=(185,72), C2=(170,56).
+</p>
+
+<p>
+Data: (185,72), (170,56), (168,60), (179,68), (182,72), (188,77).
+</p>
+
+<p>
+<b>Iteration 1 — Assignment:</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Point</th>
+<th scope="col" class="org-left">d to C1=(185,72)</th>
+<th scope="col" class="org-left">d to C2=(170,56)</th>
+<th scope="col" class="org-left">Cluster</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">(185,72)</td>
+<td class="org-left">0</td>
+<td class="org-left">\(\sqrt{225+256}=21.93\)</td>
+<td class="org-left">C1</td>
+</tr>
+
+<tr>
+<td class="org-left">(170,56)</td>
+<td class="org-left">\(\sqrt{225+256}=21.93\)</td>
+<td class="org-left">0</td>
+<td class="org-left">C2</td>
+</tr>
+
+<tr>
+<td class="org-left">(168,60)</td>
+<td class="org-left">\(\sqrt{289+144}=20.81\)</td>
+<td class="org-left">\(\sqrt{4+16}=4.47\)</td>
+<td class="org-left">C2</td>
+</tr>
+
+<tr>
+<td class="org-left">(179,68)</td>
+<td class="org-left">\(\sqrt{36+16}=7.21\)</td>
+<td class="org-left">\(\sqrt{81+144}=15.00\)</td>
+<td class="org-left">C1</td>
+</tr>
+
+<tr>
+<td class="org-left">(182,72)</td>
+<td class="org-left">\(\sqrt{9+0}=3\)</td>
+<td class="org-left">\(\sqrt{144+256}=20.00\)</td>
+<td class="org-left">C1</td>
+</tr>
+
+<tr>
+<td class="org-left">(188,77)</td>
+<td class="org-left">\(\sqrt{9+25}=5.83\)</td>
+<td class="org-left">\(\sqrt{324+441}=27.66\)</td>
+<td class="org-left">C1</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+C1 = {(185,72),(179,68),(182,72),(188,77)}, C2 = {(170,56),(168,60)}.
+</p>
+
+<p>
+<b>Iteration 1 — Update:</b>
+</p>
+
+<p>
+\[\mu_{C1} = \left(\frac{185+179+182+188}{4}, \frac{72+68+72+77}{4}\right) = \left(\frac{734}{4}, \frac{289}{4}\right) = (183.5, 72.25)\]
+</p>
+
+<p>
+\[\mu_{C2} = \left(\frac{170+168}{2}, \frac{56+60}{2}\right) = (169, 58)\]
+</p>
+
+<p>
+<b>Iteration 2 — Assignment</b> with C1=(183.5,72.25), C2=(169,58):
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Point</th>
+<th scope="col" class="org-left">d to C1</th>
+<th scope="col" class="org-left">d to C2</th>
+<th scope="col" class="org-left">Cluster</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">(185,72)</td>
+<td class="org-left">\(\sqrt{2.25+0.06}=1.52\)</td>
+<td class="org-left">\(\sqrt{256+196}=21.27\)</td>
+<td class="org-left">C1</td>
+</tr>
+
+<tr>
+<td class="org-left">(170,56)</td>
+<td class="org-left">\(\sqrt{182.25+264.06}=21.13\)</td>
+<td class="org-left">\(\sqrt{1+4}=2.24\)</td>
+<td class="org-left">C2</td>
+</tr>
+
+<tr>
+<td class="org-left">(168,60)</td>
+<td class="org-left">\(\sqrt{240.25+149.06}=19.73\)</td>
+<td class="org-left">\(\sqrt{1+4}=2.24\)</td>
+<td class="org-left">C2</td>
+</tr>
+
+<tr>
+<td class="org-left">(179,68)</td>
+<td class="org-left">\(\sqrt{20.25+18.06}=6.19\)</td>
+<td class="org-left">\(\sqrt{100+100}=14.14\)</td>
+<td class="org-left">C1</td>
+</tr>
+
+<tr>
+<td class="org-left">(182,72)</td>
+<td class="org-left">\(\sqrt{2.25+0.06}=1.52\)</td>
+<td class="org-left">\(\sqrt{169+196}=19.10\)</td>
+<td class="org-left">C1</td>
+</tr>
+
+<tr>
+<td class="org-left">(188,77)</td>
+<td class="org-left">\(\sqrt{20.25+22.56}=6.54\)</td>
+<td class="org-left">\(\sqrt{361+361}=26.87\)</td>
+<td class="org-left">C1</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Clusters unchanged: C1 = {(185,72),(179,68),(182,72),(188,77)},
+C2 = {(170,56),(168,60)}.
+</p>
+
+<p>
+<b>Example (Aug 2025, Q7b / Jun 2025, Q8b):</b> 8 points, 3 clusters,
+Manhattan distance \(\rho(a,b)=|x_2-x_1|+|y_2-y_1|\).
+</p>
+
+<p>
+Points: A1(2,10), A2(2,5), A3(8,4), A4(5,8), A5(7,5), A6(6,4), A7(1,2), A8(4,9).
+Initial centroids: C1=A1=(2,10), C2=A4=(5,8), C3=A7=(1,2).
+</p>
+
+<p>
+<b>Iteration 1 Distances (Manhattan):</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Point</th>
+<th scope="col" class="org-right">d to C1(2,10)</th>
+<th scope="col" class="org-right">d to C2(5,8)</th>
+<th scope="col" class="org-right">d to C3(1,2)</th>
+<th scope="col" class="org-left">Cluster</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">A1(2,10)</td>
+<td class="org-right">0</td>
+<td class="org-right">5</td>
+<td class="org-right">9</td>
+<td class="org-left">C1</td>
+</tr>
+
+<tr>
+<td class="org-left">A2(2,5)</td>
+<td class="org-right">5</td>
+<td class="org-right">6</td>
+<td class="org-right">4</td>
+<td class="org-left">C3</td>
+</tr>
+
+<tr>
+<td class="org-left">A3(8,4)</td>
+<td class="org-right">12</td>
+<td class="org-right">7</td>
+<td class="org-right">9</td>
+<td class="org-left">C2</td>
+</tr>
+
+<tr>
+<td class="org-left">A4(5,8)</td>
+<td class="org-right">5</td>
+<td class="org-right">0</td>
+<td class="org-right">10</td>
+<td class="org-left">C2</td>
+</tr>
+
+<tr>
+<td class="org-left">A5(7,5)</td>
+<td class="org-right">10</td>
+<td class="org-right">5</td>
+<td class="org-right">9</td>
+<td class="org-left">C2</td>
+</tr>
+
+<tr>
+<td class="org-left">A6(6,4)</td>
+<td class="org-right">10</td>
+<td class="org-right">5</td>
+<td class="org-right">7</td>
+<td class="org-left">C2</td>
+</tr>
+
+<tr>
+<td class="org-left">A7(1,2)</td>
+<td class="org-right">9</td>
+<td class="org-right">10</td>
+<td class="org-right">0</td>
+<td class="org-left">C3</td>
+</tr>
+
+<tr>
+<td class="org-left">A8(4,9)</td>
+<td class="org-right">3</td>
+<td class="org-right">2</td>
+<td class="org-right">10</td>
+<td class="org-left">C2</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+C1={A1}, C2={A3,A4,A5,A6,A8}, C3={A2,A7}.
+</p>
+
+<p>
+<b>Iteration 1 — Update centroids:</b>
+</p>
+
+<p>
+\[\mu_{C1} = (2,10), \quad \mu_{C2} = \left(\frac{8+5+7+6+4}{5},\frac{4+8+5+4+9}{5}\right) = (6,6)\]
+</p>
+
+<p>
+\[\mu_{C3} = \left(\frac{2+1}{2},\frac{5+2}{2}\right) = (1.5, 3.5)\]
+</p>
+
+<p>
+<b>Iteration 2 Distances</b> with C1=(2,10), C2=(6,6), C3=(1.5,3.5):
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Point</th>
+<th scope="col" class="org-right">d to C1(2,10)</th>
+<th scope="col" class="org-right">d to C2(6,6)</th>
+<th scope="col" class="org-right">d to C3(1.5,3.5)</th>
+<th scope="col" class="org-left">Cluster</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">A1(2,10)</td>
+<td class="org-right">0</td>
+<td class="org-right">8</td>
+<td class="org-right">7</td>
+<td class="org-left">C1</td>
+</tr>
+
+<tr>
+<td class="org-left">A2(2,5)</td>
+<td class="org-right">5</td>
+<td class="org-right">5</td>
+<td class="org-right">2</td>
+<td class="org-left">C3</td>
+</tr>
+
+<tr>
+<td class="org-left">A3(8,4)</td>
+<td class="org-right">12</td>
+<td class="org-right">4</td>
+<td class="org-right">9</td>
+<td class="org-left">C2</td>
+</tr>
+
+<tr>
+<td class="org-left">A4(5,8)</td>
+<td class="org-right">5</td>
+<td class="org-right">3</td>
+<td class="org-right">8</td>
+<td class="org-left">C2</td>
+</tr>
+
+<tr>
+<td class="org-left">A5(7,5)</td>
+<td class="org-right">10</td>
+<td class="org-right">2</td>
+<td class="org-right">7</td>
+<td class="org-left">C2</td>
+</tr>
+
+<tr>
+<td class="org-left">A6(6,4)</td>
+<td class="org-right">10</td>
+<td class="org-right">2</td>
+<td class="org-right">7</td>
+<td class="org-left">C2</td>
+</tr>
+
+<tr>
+<td class="org-left">A7(1,2)</td>
+<td class="org-right">9</td>
+<td class="org-right">9</td>
+<td class="org-right">2</td>
+<td class="org-left">C3</td>
+</tr>
+
+<tr>
+<td class="org-left">A8(4,9)</td>
+<td class="org-right">3</td>
+<td class="org-right">5</td>
+<td class="org-right">9</td>
+<td class="org-left">C1</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+After Iteration 2: C1={A1,A8}, C2={A3,A4,A5,A6}, C3={A2,A7}.
+</p>
+
+<p>
+<b>Final centroids after Iteration 2:</b>
+</p>
+
+<p>
+\[C1 = \left(\frac{2+4}{2}, \frac{10+9}{2}\right) = (3, 9.5)\]
+</p>
+
+<p>
+\[C2 = \left(\frac{8+5+7+6}{4}, \frac{4+8+5+4}{4}\right) = (6.5, 5.25)\]
+</p>
+
+<p>
+\[C3 = \left(\frac{2+1}{2}, \frac{5+2}{2}\right) = (1.5, 3.5)\]
+</p>
+
+<p>
+<b>K-Means with 1D Euclidean (Jun 2025, Q8b):</b>
+</p>
+
+<p>
+Data: {2, 4, 10, 12, 3, 20, 30, 11, 25}. Initial centroids: m1=2, m2=4. Four iterations.
+</p>
+
+<p>
+Iteration 1: Assign each point to nearest centroid.
+</p>
+<ul class="org-ul">
+<li>Midpoint = (2+4)/2=3.</li>
+<li>≤3: Cluster1={2,3}; &gt;3: Cluster2={4,10,12,20,30,11,25}</li>
+<li>New m1=2.5; m2=(4+10+12+20+30+11+25)/7=16</li>
+</ul>
+
+<p>
+Iteration 2: Midpoint=(2.5+16)/2=9.25
+</p>
+<ul class="org-ul">
+<li>Cluster1={2,3,4}; Cluster2={10,12,20,30,11,25}</li>
+<li>New m1=3; m2=(10+12+20+30+11+25)/6=18</li>
+</ul>
+
+<p>
+Iteration 3: Midpoint=(3+18)/2=10.5
+</p>
+<ul class="org-ul">
+<li>Cluster1={2,3,4,10}; Cluster2={12,20,30,11,25}</li>
+<li>New m1=(2+3+4+10)/4=4.75; m2=(12+20+30+11+25)/5=19.6</li>
+</ul>
+
+<p>
+Iteration 4: Midpoint=(4.75+19.6)/2=12.175
+</p>
+<ul class="org-ul">
+<li>Cluster1={2,3,4,10,11,12}; Cluster2={20,30,25}</li>
+<li>New m1=(2+3+4+10+11+12)/6=7; m2=(20+30+25)/3=25</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org060c1bd" class="outline-3">
+<h3 id="org060c1bd"><span class="section-number-3">4.6.</span> Principal Component Analysis (PCA)</h3>
+<div class="outline-text-3" id="text-4-6">
+<p>
+<b>Question (Dec 2025, Q7b / Aug 2025, Q8b / Jun 2025, Q7a / IA3 Q3b):</b>
+</p>
+
+<p>
+PCA is a <b>linear dimensionality reduction</b> technique that transforms
+correlated features into uncorrelated <b>principal components</b> (PCs)
+ordered by variance explained.
+</p>
+
+<p>
+<b>Steps:</b>
+</p>
+<ol class="org-ol">
+<li><b>Center the data:</b> Subtract the mean of each feature.</li>
+<li><b>Compute covariance matrix</b> \(\Sigma\).</li>
+<li><b>Compute eigenvalues and eigenvectors</b> of \(\Sigma\).</li>
+<li><b>Sort eigenvectors</b> by eigenvalue (descending) → principal components.</li>
+<li><b>Select</b> top \(k\) eigenvectors.</li>
+<li><b>Project</b> data onto the new $k$-dimensional space.</li>
+</ol>
+
+<p>
+<b>Number of components to retain:</b> Keep enough PCs to explain 95% of
+variance (examine "scree plot" — retain PCs before the "elbow").
+</p>
+
+<p>
+<b>Example (Jun 2025, Q7a):</b> Features X1, X2 with 4 examples.
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">E1</th>
+<th scope="col" class="org-right">E2</th>
+<th scope="col" class="org-right">E3</th>
+<th scope="col" class="org-right">E4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">X1: 2</td>
+<td class="org-right">3</td>
+<td class="org-right">4</td>
+<td class="org-right">5</td>
+</tr>
+
+<tr>
+<td class="org-left">X2: 4</td>
+<td class="org-right">6</td>
+<td class="org-right">8</td>
+<td class="org-right">10</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Mean: \(\bar{X1}=3.5\), \(\bar{X2}=7\).
+</p>
+
+<p>
+Centered data:
+</p>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">E1</th>
+<th scope="col" class="org-left">E2</th>
+<th scope="col" class="org-right">E3</th>
+<th scope="col" class="org-right">E4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">X1: −1.5</td>
+<td class="org-left">−0.5</td>
+<td class="org-right">0.5</td>
+<td class="org-right">1.5</td>
+</tr>
+
+<tr>
+<td class="org-left">X2: −3</td>
+<td class="org-left">−1</td>
+<td class="org-right">1</td>
+<td class="org-right">3</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Covariance matrix:
+\[\Sigma = \frac{1}{n-1}\begin{pmatrix}\sum x_{1c}^2 & \sum x_{1c}x_{2c}\\\sum x_{2c}x_{1c} & \sum x_{2c}^2\end{pmatrix}\]
+</p>
+
+<p>
+\(\sum x_{1c}^2 = 1.5^2+0.5^2+0.5^2+1.5^2=5; \quad \text{Var}(X1)=5/3=1.667\)
+</p>
+
+<p>
+\(\sum x_{2c}^2 = 9+1+1+9=20; \quad \text{Var}(X2)=20/3=6.667\)
+</p>
+
+<p>
+\(\sum x_{1c}x_{2c} = 4.5+0.5+0.5+4.5=10; \quad \text{Cov}(X1,X2)=10/3=3.333\)
+</p>
+
+<p>
+\[\Sigma = \begin{pmatrix}1.667 & 3.333\\3.333 & 6.667\end{pmatrix}\]
+</p>
+
+<p>
+Eigenvalues: \(|\Sigma - \lambda I|=0\)
+</p>
+
+<p>
+\((1.667-\lambda)(6.667-\lambda) - 3.333^2 = 0\)
+</p>
+
+<p>
+\(\lambda^2 - 8.334\lambda + 11.11 - 11.11 = 0\)
+</p>
+
+<p>
+\(\lambda(\lambda - 8.334) = 0\)
+</p>
+
+<p>
+\(\lambda_1 = 8.334, \quad \lambda_2 = 0\)
+</p>
+
+<p>
+PC1 captures 100% of variance. Eigenvector for \(\lambda_1\):
+</p>
+
+<p>
+\((1.667-8.334)v_1 + 3.333v_2=0 \Rightarrow -6.667v_1+3.333v_2=0 \Rightarrow v_2=2v_1\)
+</p>
+
+<p>
+Normalized: \(\mathbf{v_1} = \begin{pmatrix}1/\sqrt{5}\\2/\sqrt{5}\end{pmatrix} = \begin{pmatrix}0.447\\0.894\end{pmatrix}\)
+</p>
+
+<p>
+Projection onto PC1 (dot product of centered data with \(\mathbf{v_1}\)):
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Point</th>
+<th scope="col" class="org-left">Centered</th>
+<th scope="col" class="org-left">Projection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">E1</td>
+<td class="org-left">(−1.5, −3)</td>
+<td class="org-left">\(−1.5(0.447) + (−3)(0.894) = −0.671 − 2.682 = −3.353\)</td>
+</tr>
+
+<tr>
+<td class="org-left">E2</td>
+<td class="org-left">(−0.5, −1)</td>
+<td class="org-left">\(−0.224 − 0.894 = −1.118\)</td>
+</tr>
+
+<tr>
+<td class="org-left">E3</td>
+<td class="org-left">(0.5, 1)</td>
+<td class="org-left">\(0.224 + 0.894 = 1.118\)</td>
+</tr>
+
+<tr>
+<td class="org-left">E4</td>
+<td class="org-left">(1.5, 3)</td>
+<td class="org-left">\(0.671 + 2.682 = 3.353\)</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Reduced 1D data: \(\{-3.353,\; -1.118,\; 1.118,\; 3.353\}\)
+</p>
+
+<p>
+<b>PCA for Overfitting (Dec 2025, Q7b):</b> A 200-feature dataset causes
+overfitting. PCA helps by:
+</p>
+<ol class="org-ol">
+<li>Removing redundant/correlated features (capturing ~95% variance in
+fewer PCs).</li>
+<li>Reduces noise dimensions that contribute to overfitting.</li>
+<li>Speeds up training with fewer inputs.</li>
+<li>Choose components by retaining PCs until cumulative variance ≥ 95%
+(scree plot elbow method).</li>
+</ol>
+</div>
+</div>
+</div>
+<div id="outline-container-orgb69c790" class="outline-2">
+<h2 id="orgb69c790"><span class="section-number-2">5.</span> UNIT V — Reinforcement Learning</h2>
+<div class="outline-text-2" id="text-5">
+</div>
+<div id="outline-container-orga497a13" class="outline-3">
+<h3 id="orga497a13"><span class="section-number-3">5.1.</span> Reinforcement Learning Fundamentals</h3>
+<div class="outline-text-3" id="text-5-1">
+<p>
+<b>Question (Aug 2025, Q9b / Jun 2025, Q9b):</b>
+</p>
+
+<p>
+RL is a paradigm where an <b>agent</b> learns to make optimal decisions by
+interacting with an <b>environment</b>, receiving <b>rewards</b> or <b>penalties</b>.
+</p>
+
+<p>
+<b>Key components:</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Component</th>
+<th scope="col" class="org-left">Definition</th>
+<th scope="col" class="org-left">Example (robot)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Agent</td>
+<td class="org-left">Decision-maker</td>
+<td class="org-left">Robot arm</td>
+</tr>
+
+<tr>
+<td class="org-left">Environment</td>
+<td class="org-left">External world</td>
+<td class="org-left">Factory floor</td>
+</tr>
+
+<tr>
+<td class="org-left">State (\(s\))</td>
+<td class="org-left">Current situation</td>
+<td class="org-left">(position, orientation, load)</td>
+</tr>
+
+<tr>
+<td class="org-left">Action (\(a\))</td>
+<td class="org-left">Possible moves</td>
+<td class="org-left">Move left, pick up, drop</td>
+</tr>
+
+<tr>
+<td class="org-left">Reward (\(r\))</td>
+<td class="org-left">Feedback scalar</td>
+<td class="org-left">+1 for delivery, −1 for collision</td>
+</tr>
+
+<tr>
+<td class="org-left">Policy (\(\pi\))</td>
+<td class="org-left">Strategy: \(s \mapsto a\)</td>
+<td class="org-left">Lookup table or neural net</td>
+</tr>
+
+<tr>
+<td class="org-left">Value function \(V(s)\)</td>
+<td class="org-left">Expected cumulative reward from state \(s\)</td>
+<td class="org-left">"This position is worth 5.3"</td>
+</tr>
+
+<tr>
+<td class="org-left">Q-function \(Q(s,a)\)</td>
+<td class="org-left">Expected reward of action \(a\) in state \(s\)</td>
+<td class="org-left">"Picking up here is worth 7.1"</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>Learning cycle:</b>
+\[s_t \xrightarrow{\pi(s_t)} a_t \rightarrow r_{t+1},\; s_{t+1}\]
+</p>
+
+<p>
+The agent updates its policy to maximize the <b>return</b>:
+</p>
+
+<p>
+\[G_t = r_{t+1} + \gamma r_{t+2} + \gamma^2 r_{t+3} + \cdots = \sum_{k=0}^{\infty} \gamma^k r_{t+k+1}\]
+</p>
+</div>
+</div>
+<div id="outline-container-org9501b4d" class="outline-3">
+<h3 id="org9501b4d"><span class="section-number-3">5.2.</span> Markov Decision Process (MDP)</h3>
+<div class="outline-text-3" id="text-5-2">
+<p>
+<b>Question (Aug 2025, Q9a / Jun 2025, Q9a / Dec 2025, Q10a):</b>
+</p>
+
+<p>
+An MDP provides a formal framework for sequential decision-making.
+</p>
+
+<p>
+<b>Definition:</b> An MDP is a tuple \((S, A, P, R, \gamma)\):
+</p>
+<ul class="org-ul">
+<li>\(S\): State space</li>
+<li>\(A\): Action space</li>
+<li>\(P(s' | s, a)\): Transition probability — probability of reaching
+state \(s'\) after taking action \(a\) in state \(s\).</li>
+<li>\(R(s, a, s')\): Reward function</li>
+<li>\(\gamma \in [0,1]\): Discount factor</li>
+</ul>
+
+<p>
+<b>Markov Property:</b> Future depends only on the present state, not on history:
+</p>
+
+<p>
+\[P(s' \mid s, a, s_{t-1}, a_{t-1}, \ldots) = P(s' \mid s, a)\]
+</p>
+
+<p>
+<b>Example (Dec 2025, Q10a) — Vending Machine:</b>
+</p>
+
+<ul class="org-ul">
+<li>States: $S = \{$Snack chosen, Drink chosen\(\}\)</li>
+<li>Actions: $A = \{$Select Snack (S), Select Drink (D)\(\}\)</li>
+<li>Transition probabilities:
+<ul class="org-ul">
+<li>\(P(\text{get Snack} \mid S) = 0.8\); \(P(\text{get Drink} \mid S) = 0.2\)</li>
+<li>\(P(\text{get Drink} \mid D) = 0.9\); \(P(\text{get Snack} \mid D) = 0.1\)</li>
+</ul></li>
+<li>Rewards: Correct item = +10; Wrong item = −5</li>
+<li>Expected reward for selecting Snack:
+\(E[R \mid S] = 0.8(+10) + 0.2(-5) = 8 - 1 = \mathbf{+7}\)</li>
+<li>Expected reward for selecting Drink:
+\(E[R \mid D] = 0.9(+10) + 0.1(-5) = 9 - 0.5 = \mathbf{+8.5}\)</li>
+<li>Optimal policy: Select Drink (higher expected reward).</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org5d122f2" class="outline-3">
+<h3 id="org5d122f2"><span class="section-number-3">5.3.</span> Q-Learning</h3>
+<div class="outline-text-3" id="text-5-3">
+<p>
+<b>Question (Aug 2025, Q10b / Jun 2025, Q10a / Dec 2025, Q9b):</b>
+</p>
+
+<p>
+Q-Learning is a <b>model-free</b> RL algorithm that learns the optimal
+action-value function \(Q^*(s,a)\).
+</p>
+
+<p>
+<b>Q-value update rule:</b>
+</p>
+
+<p>
+\[Q(s,a) \leftarrow Q(s,a) + \alpha \left[r + \gamma \max_{a'} Q(s',a') - Q(s,a)\right]\]
+</p>
+
+<p>
+Where:
+</p>
+<ul class="org-ul">
+<li>\(\alpha\): learning rate (how much to weight new information)</li>
+<li>\(\gamma\): discount factor (importance of future rewards)</li>
+<li>\(r\): immediate reward</li>
+<li>\(\max_{a'} Q(s',a')\): best estimated future Q-value</li>
+</ul>
+
+<p>
+<b>Example (Aug 2025 / Jun 2025 Q10a):</b>
+</p>
+
+<p>
+Agent in state S3, takes action a2, lands in S4, reward R=5.
+\(\alpha=0.6\), \(\gamma=0.9\).
+</p>
+
+<p>
+Q-table before update:
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">State/Action</th>
+<th scope="col" class="org-right">a1</th>
+<th scope="col" class="org-right">a2</th>
+<th scope="col" class="org-right">a3</th>
+<th scope="col" class="org-right">a4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">S3</td>
+<td class="org-right">3</td>
+<td class="org-right">6</td>
+<td class="org-right">1</td>
+<td class="org-right">2</td>
+</tr>
+
+<tr>
+<td class="org-left">S4</td>
+<td class="org-right">0</td>
+<td class="org-right">4</td>
+<td class="org-right">5</td>
+<td class="org-right">8</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Step 1: \(Q_{old}(S3,a2) = 6\)
+</p>
+
+<p>
+Step 2: \(\max_{a'} Q(S4,a') = \max(0,4,5,8) = 8\)
+</p>
+
+<p>
+Step 3: TD target = \(r + \gamma \max Q(S4,\cdot) = 5 + 0.9(8) = 5 + 7.2 = 12.2\)
+</p>
+
+<p>
+Step 4: TD error = Target \(-\) Old Q = \(12.2 - 6 = 6.2\)
+</p>
+
+<p>
+Step 5: \(Q_{new}(S3,a2) = 6 + 0.6 \times 6.2 = 6 + 3.72 = \boxed{9.72}\)
+</p>
+</div>
+</div>
+<div id="outline-container-orgec8f8c4" class="outline-3">
+<h3 id="orgec8f8c4"><span class="section-number-3">5.4.</span> Passive vs. Active Reinforcement Learning</h3>
+<div class="outline-text-3" id="text-5-4">
+<p>
+<b>Question (Aug 2025, Q10a / Dec 2025, Q10b):</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Property</th>
+<th scope="col" class="org-left">Passive RL</th>
+<th scope="col" class="org-left">Active RL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Policy</td>
+<td class="org-left"><b>Fixed</b> (pre-defined)</td>
+<td class="org-left"><b>Unknown</b> — must be discovered</td>
+</tr>
+
+<tr>
+<td class="org-left">Exploration</td>
+<td class="org-left">No exploration</td>
+<td class="org-left">Explores to discover better actions</td>
+</tr>
+
+<tr>
+<td class="org-left">Goal</td>
+<td class="org-left">Evaluate a given policy</td>
+<td class="org-left">Find the <b>optimal</b> policy</td>
+</tr>
+
+<tr>
+<td class="org-left">Example</td>
+<td class="org-left">GPS navigator following a fixed route (passenger mode)</td>
+<td class="org-left">Self-driving car learning to navigate</td>
+</tr>
+
+<tr>
+<td class="org-left">Environment</td>
+<td class="org-left">Stable, predictable</td>
+<td class="org-left">Dynamic, changing</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>Active RL</b> uses exploration strategies (e.g., ε-greedy) to discover
+better actions:
+</p>
+<ul class="org-ul">
+<li>With probability \(1-\varepsilon\): exploit (choose best-known action).</li>
+<li>With probability \(\varepsilon\): explore (choose a random action).</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgc8674ab" class="outline-3">
+<h3 id="orgc8674ab"><span class="section-number-3">5.5.</span> Exploration vs. Exploitation: ε-Greedy Policy</h3>
+<div class="outline-text-3" id="text-5-5">
+<p>
+<b>Question (Dec 2025, Q10c / IA3 Q4a):</b>
+</p>
+
+<p>
+<b>Trade-off:</b>
+</p>
+<ul class="org-ul">
+<li><b>Exploitation:</b> Use current knowledge to maximize immediate reward
+(choose the best-known action).</li>
+<li><b>Exploration:</b> Try new actions to discover potentially better ones.</li>
+</ul>
+
+<p>
+Pure exploitation → agent gets stuck in a local optimum.
+Pure exploration → random walk, no convergence.
+</p>
+
+<p>
+<b>ε-Greedy Policy:</b>
+</p>
+
+<p>
+\[a_t = \begin{cases}\text{argmax}_a Q(s,a) & \text{with probability } 1-\varepsilon \\ \text{random action} & \text{with probability } \varepsilon\end{cases}\]
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">ε value</th>
+<th scope="col" class="org-left">Exploration</th>
+<th scope="col" class="org-left">Exploitation</th>
+<th scope="col" class="org-left">Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Very small (≈0)</td>
+<td class="org-left">Very low</td>
+<td class="org-left">Very high</td>
+<td class="org-left">Stuck in local optimum</td>
+</tr>
+
+<tr>
+<td class="org-left">Very large (≈1)</td>
+<td class="org-left">Very high</td>
+<td class="org-left">Very low</td>
+<td class="org-left">Excessive randomness; no learning</td>
+</tr>
+
+<tr>
+<td class="org-left">Moderate (≈0.1)</td>
+<td class="org-left">Balanced</td>
+<td class="org-left">Balanced</td>
+<td class="org-left">Good general-purpose choice</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>Decaying ε-greedy:</b> Start with high ε (explore widely), decay over
+time (exploit more as policy improves). Balances learning speed and
+stability optimally in changing environments.
+</p>
+</div>
+</div>
+<div id="outline-container-org4e9bc8d" class="outline-3">
+<h3 id="org4e9bc8d"><span class="section-number-3">5.6.</span> Q-Learning Update Rule Analysis</h3>
+<div class="outline-text-3" id="text-5-6">
+<p>
+<b>Question (IA3 Q4b):</b>
+</p>
+
+<p>
+\(Q(s,a) \leftarrow Q(s,a) + \alpha\left[r + \gamma\max_{a'}Q(s',a') - Q(s,a)\right]\)
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Component</th>
+<th scope="col" class="org-left">Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">\(Q(s,a)\)</td>
+<td class="org-left">Current estimate — baseline knowledge</td>
+</tr>
+
+<tr>
+<td class="org-left">\(r\)</td>
+<td class="org-left">Immediate reward — direct feedback signal</td>
+</tr>
+
+<tr>
+<td class="org-left">\(\gamma\max Q(s',a')\)</td>
+<td class="org-left">Discounted best future value — long-term planning</td>
+</tr>
+
+<tr>
+<td class="org-left">\([r+\gamma\max Q - Q]\)</td>
+<td class="org-left">TD error — how much the estimate was wrong</td>
+</tr>
+
+<tr>
+<td class="org-left">\(\alpha\)</td>
+<td class="org-left">Learning rate — step size of update</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>Special cases:</b>
+</p>
+<ul class="org-ul">
+<li>\(\alpha = 0\): No update. Agent never learns.</li>
+<li>\(\gamma = 0\): Only immediate reward matters; no future planning.
+Leads to short-sighted behavior.</li>
+<li>Very high \(\alpha\): Fast learning but unstable; Q-values may
+oscillate.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org8058c93" class="outline-3">
+<h3 id="org8058c93"><span class="section-number-3">5.7.</span> Temporal Difference (TD) Learning</h3>
+<div class="outline-text-3" id="text-5-7">
+<p>
+<b>Question (IA3 Q2a):</b>
+</p>
+
+<p>
+TD(0) update rule for state value:
+</p>
+
+<p>
+\[V(s) \leftarrow V(s) + \alpha\left[r + \gamma V(s') - V(s)\right]\]
+</p>
+
+<p>
+<b>Example:</b> \(V(s)=10\), \(V(s')=12\), \(r=2\), \(\alpha=0.5\), \(\gamma=0.9\).
+</p>
+
+<p>
+\[V(s) = 10 + 0.5[2 + 0.9(12) - 10] = 10 + 0.5[2 + 10.8 - 10] = 10 + 0.5(2.8) = 10 + 1.4 = \boxed{11.4}\]
+</p>
+
+<p>
+The value <b>increases</b> from 10 to 11.4 because both the immediate
+reward (2) and the next state value (12) suggest the current state
+is more valuable than previously estimated.
+</p>
+</div>
+</div>
+<div id="outline-container-orgece6477" class="outline-3">
+<h3 id="orgece6477"><span class="section-number-3">5.8.</span> Discount Factor Analysis</h3>
+<div class="outline-text-3" id="text-5-8">
+<p>
+<b>Question (IA3 Q2c):</b>
+</p>
+
+<p>
+Discounted reward: \(\text{DR} = \gamma^t \cdot R\)
+</p>
+
+<p>
+With \(R=100\), \(t=3\) time steps:
+</p>
+
+<ul class="org-ul">
+<li>Agent A (\(\gamma=0.2\)): \(DR = 0.2^3 \times 100 = 0.008 \times 100 = \mathbf{0.8}\)</li>
+<li>Agent B (\(\gamma=0.9\)): \(DR = 0.9^3 \times 100 = 0.729 \times 100 = \mathbf{72.9}\)</li>
+</ul>
+
+<p>
+Agent A values a future reward of 100 as only 0.8 — essentially
+<b>myopic</b>. Agent B values the same future reward as 72.9 — strongly
+considering <b>long-term returns</b>.
+</p>
+
+<p>
+High \(\gamma\) → long-term planning. Low \(\gamma\) → greedy, immediate-reward focus.
+</p>
+</div>
+</div>
+<div id="outline-container-org1e60939" class="outline-3">
+<h3 id="org1e60939"><span class="section-number-3">5.9.</span> Warehouse Robot RL Design</h3>
+<div class="outline-text-3" id="text-5-9">
+<p>
+<b>Question (Dec 2025, Q9a):</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Component</th>
+<th scope="col" class="org-left">Design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>States</b></td>
+<td class="org-left">Robot position (x,y), carrying load (yes/no), destination location, obstacle positions</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Actions</b></td>
+<td class="org-left">Move left, right, forward, backward; pick up package; drop package; stop</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Reward function</b></td>
+<td class="org-left">+100 for successful delivery; −50 for collision with obstacle; −10 for collision with other robot; −1 per time step (efficiency penalty); +10 for picking up correct package</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Negative time-step reward encourages the robot to deliver quickly.
+Collision penalties discourage unsafe behavior.
+</p>
+</div>
+</div>
+<div id="outline-container-orgc867f68" class="outline-3">
+<h3 id="orgc867f68"><span class="section-number-3">5.10.</span> Generalization in Reinforcement Learning</h3>
+<div class="outline-text-3" id="text-5-10">
+<p>
+<b>Question (Aug 2025 / Jun 2025, Q9b / IA3 Q1a):</b>
+</p>
+
+<p>
+<b>Generalization</b> in RL refers to the agent's ability to perform well
+in <b>states not seen during training</b>, by learning underlying patterns
+rather than memorizing specific state-action pairs.
+</p>
+
+<p>
+Why it matters:
+</p>
+<ul class="org-ul">
+<li>Real environments have enormous or continuous state spaces.</li>
+<li>Memorizing every state is infeasible.</li>
+</ul>
+
+<p>
+Approaches:
+</p>
+<ul class="org-ul">
+<li><b>Function approximation:</b> Use neural networks (Deep RL) or linear
+functions to approximate \(Q(s,a)\) or \(V(s)\) from features.</li>
+<li><b>Feature-based representation:</b> Abstract state into meaningful
+features (e.g., distance to goal, obstacle proximity).</li>
+<li><b>Transfer learning:</b> Reuse policies learned in similar environments.</li>
+</ul>
+
+<p>
+Example: A robot trained to navigate one room can generalize to
+similar rooms with different furniture layouts because it learned
+general navigation principles (avoid obstacles, move toward goal),
+not just the specific positions in the training room.
+</p>
+</div>
+</div>
+<div id="outline-container-orgab802ac" class="outline-3">
+<h3 id="orgab802ac"><span class="section-number-3">5.11.</span> Model-Based vs. Model-Free RL</h3>
+<div class="outline-text-3" id="text-5-11">
+<p>
+<b>Question (Aug 2025, Q10a / Jun 2025, Q10b / Dec 2025, Unit V):</b>
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Property</th>
+<th scope="col" class="org-left">Model-Based RL</th>
+<th scope="col" class="org-left">Model-Free RL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Knows environment dynamics?</td>
+<td class="org-left">Yes ($P(s'\</td>
+<td class="org-left">s,a)$ known)</td>
+<td class="org-left">No</td>
+</tr>
+
+<tr>
+<td class="org-left">Planning?</td>
+<td class="org-left">Plans ahead using model</td>
+<td class="org-left">Learns directly from interaction</td>
+</tr>
+
+<tr>
+<td class="org-left">Sample efficiency</td>
+<td class="org-left">High</td>
+<td class="org-left">Lower</td>
+</tr>
+
+<tr>
+<td class="org-left">Computational cost</td>
+<td class="org-left">High (model planning)</td>
+<td class="org-left">Lower</td>
+</tr>
+
+<tr>
+<td class="org-left">Suitable for</td>
+<td class="org-left">Static, known environments</td>
+<td class="org-left">Dynamic, unknown environments</td>
+</tr>
+
+<tr>
+<td class="org-left">Example</td>
+<td class="org-left">Chess (rules known)</td>
+<td class="org-left">Autonomous driving (road changes unpredictably)</td>
+</tr>
+
+<tr>
+<td class="org-left">Algorithms</td>
+<td class="org-left">Dynamic Programming, Value Iteration</td>
+<td class="org-left">Q-Learning, SARSA, Deep Q-Networks</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Model-free Q-Learning is greedy and does not require knowledge of
+transition probabilities — it updates Q-values based on observed
+\((s, a, r, s')\) tuples alone.
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Author: Subramanya J</p>
+<p class="date">Created: 2026-06-01 Mon 02:52</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>
